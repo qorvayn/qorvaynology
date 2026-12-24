@@ -2,8 +2,9 @@
 
 import React, { useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { InsightArticle } from "@/data/studioData";
 import { ContinuumMark } from "./ContinuumMark";
 import { ProjectBriefForm } from "./ProjectBriefForm";
@@ -58,13 +59,22 @@ export function InsightModal({
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Insights</span>
               </button>
-              <button
-                onClick={onClose}
-                aria-label="Close insight"
-                className="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center hover:bg-black hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-3">
+                <Link
+                  href={`/insights/${article.id}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono-tech text-[#1E3A8A] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>Full Article</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                <button
+                  onClick={onClose}
+                  aria-label="Close insight"
+                  className="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center hover:bg-black hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <motion.div

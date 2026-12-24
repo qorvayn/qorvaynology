@@ -114,6 +114,7 @@ export function TeamAvatar({
           height={sizeConfig.px}
           sizes={sizeConfig.sizes}
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
           onError={() => setImgFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-top z-20"
         />

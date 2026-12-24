@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { ProjectCaseStudy, TEAM_MEMBERS } from "@/data/studioData";
@@ -179,6 +180,14 @@ export function CaseStudyDrawer({
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
+
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-black/20 text-xs font-medium text-[#0B1020] hover:border-black transition-colors"
+                  >
+                    <span>Open Standalone Page</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
 
                   {project.liveUrl && (
                     <a

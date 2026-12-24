@@ -2,48 +2,46 @@
 
 > Qorvaynology is the design and technology studio of QORVAYN (parent technology company founded 10 March 2026 in Bangladesh; studio launched November 2026). Our five-person team builds brand identity systems, Figma UI/UX, custom Next.js 16 websites and e-commerce storefronts, full-stack Supabase web apps, and practical AI workflow automation for clients in Bangladesh and worldwide.
 
-## Primary Pages
+Services & transparent pricing: Brand Identity ($400–$1,200 / ৳25,000–৳60,000, 1–2 weeks); UI/UX & Product Design ($500–$2,500 / ৳30,000–৳1,20,000, 1–3 weeks); Launch Websites ($800–$2,500 / ৳35,000–৳1,00,000, 2–4 weeks); E-Commerce Storefronts ($1,000–$4,000 / ৳40,000–৳1,20,000, 2–4 weeks); Full-Stack Web Apps & MVPs ($3,000–$12,000+ / ৳2,00,000+, 4–10 weeks); AI Workflow Automation ($500–$3,000 / ৳30,000–৳1,50,000, 1–3 weeks); Monthly Care Plan ($100/month or ৳3,000/month); Growth Retainer ($500–$2,000/month or ৳20,000–৳60,000/month).
 
-- [Qorvaynology Studio Homepage](https://www.qorvaynology.com/): Overview, services, shipped portfolio, interactive USD/BDT pricing calculator, delivery method, team, studio notes, FAQ, and project brief form.
-- [XML Sitemap](https://www.qorvaynology.com/sitemap.xml): Canonical indexable URLs for Qorvaynology.
-- [Robots Policy](https://www.qorvaynology.com/robots.txt): Crawl and Content-Signal declarations for search engines and AI assistants.
+Commercial terms: Free 15–30 minute discovery call followed by a written 3-tier proposal (Basic, Standard, Premium) within 24 hours. Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery. Projects $3,000 (৳3,00,000) and over use 40% / 30% / 30% milestones. Every website and web app includes a pre-launch checklist, full source-code and Figma handover, and 30 days of included post-launch support.
 
-## Services & Transparent Pricing
+Core five-person team: Ryan Zannah (Founder & CEO), Siyami Muntaha Saba (Co-Founder & Head of Design), Tam Zayn (Head of Technology & Product), Rahat Ehsan Sufi (Operations & Business), and Shoyetur Rahman Sayel (Design & Software Development). Direct studio email: qorvaynology@gmail.com. Phone / WhatsApp: +880 1410-831205 (Kushtia & Dhaka, Bangladesh; remote worldwide).
 
-- [Brand Identity System](https://www.qorvaynology.com/#services): Logo architecture, dark/light colour polarity, typography rules, and brand guidelines ($400–$1,200 / ৳25,000–৳60,000; 1–2 weeks).
-- [UI/UX & Product Design](https://www.qorvaynology.com/#services): User flows, tokenized Figma design systems, and interactive desktop/mobile prototypes ($500–$2,500 / ৳30,000–৳1,20,000; 1–3 weeks).
-- [Launch Websites & E-Commerce](https://www.qorvaynology.com/#pricing): Custom Next.js 16 Launch Websites ($800–$2,500 / ৳35,000–৳1,00,000) and E-Commerce Storefronts ($1,000–$4,000 / ৳40,000–৳1,20,000; 2–4 weeks).
-- [Full-Stack Web Apps & MVPs](https://www.qorvaynology.com/#pricing): End-to-end Next.js 16, React 19, TypeScript, and Supabase web applications ($3,000–$12,000+ / ৳2,00,000+; 4–10 weeks).
-- [AI Workflow Automation](https://www.qorvaynology.com/#services): Domain AI assistants, lead triage, document workflows, and cost-controlled model routing ($500–$3,000 / ৳30,000–৳1,50,000; 1–3 weeks).
-- [Care Plan & Growth Retainer](https://www.qorvaynology.com/#services): Monthly Care Plan ($100/month or ৳3,000/month) and ongoing Growth Retainer ($500–$2,000/month or ৳20,000–৳60,000/month).
+## Core Studio Pages
 
-## Commercial Terms
+- [Qorvaynology Studio Homepage](https://www.qorvaynology.com/): Full studio overview, services, portfolio, interactive USD/BDT pricing calculator, delivery method, team, studio notes, FAQ, and project brief form.
+- [Markdown Edition](https://www.qorvaynology.com/index.md): Content-equivalent Markdown summary of the studio homepage for automated tools and readers.
+- [XML Sitemap](https://www.qorvaynology.com/sitemap.xml): Complete list of canonical indexable Qorvaynology URLs.
+- [Robots & Content-Signal Policy](https://www.qorvaynology.com/robots.txt): Crawl rules and Content-Signal declarations for search engines and AI assistants.
 
-- Proposals: Free 15–30 minute discovery call followed by a written 3-tier proposal (Basic, Standard, Premium) within 24 hours.
-- Payment Milestones: Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery. Projects $3,000 (৳3,00,000) and over use 40% / 30% / 30% milestones.
-- Post-Launch Support: Every website and web app includes a pre-launch checklist, full source-code and Figma handover, and 30 days of included post-launch support.
+## Project Case Studies
 
-## Shipped Products & Ventures
+- [Orbyn Case Study](https://www.qorvaynology.com/projects/orbyn): Private shared web app for long-distance couples built on Next.js 15, React 19, and Supabase Realtime (Live Beta).
+- [QORVAYN Ecosystem Case Study](https://www.qorvaynology.com/projects/qorvayn-ecosystem): Parent technology company brand architecture and five-product venture ecosystem founded 10 March 2026.
+- [SnowVayn / SunVayn Case Study](https://www.qorvaynology.com/projects/snowvayn-sunvayn): Dual-season apparel brand and adaptive storefront shifting between dark winter and light product views.
+- [Continuum Identity Case Study](https://www.qorvaynology.com/projects/qorvaynology-continuum): Qorvaynology's unbroken q-to-y monogram, surface polarity system, and 27-file logo pack.
+- [Aether Diagnostics (Concept) Case Study](https://www.qorvaynology.com/projects/aether-clinic-concept): Self-initiated concept redesign streamlining a Dhaka clinic's patient booking flow into 3 steps.
 
-- [Orbyn (Live Beta)](https://orbyn-drab.vercel.app): Private shared web app for long-distance couples built on Next.js 15, React 19, and Supabase Realtime with a 24h dual-timezone dial, voice notes, shared memories, AI date planner, and browser photobooth.
-- [SnowVayn (Live Store)](https://snowvayn.shop): Dual-season apparel brand and adaptive storefront (SnowVayn dark winter storefront and SunVayn light seasonal showcase) built by the QORVAYN product team.
-- [QORVAYN Parent Platform](https://www.qorvayn.tech): Parent technology company founded 10 March 2026 uniting RYNEKA, eSkypixx, GoalWear, Orbyn, SnowVayn, and Qorvaynology.
+## Studio Notes
 
-## Team
+- [Inside Orbyn's Stack](https://www.qorvaynology.com/insights/inside-orbyn-realtime-stack): Engineering breakdown of Next.js 15, React 19, Supabase Realtime, RLS, and browser-side Photobooth segmentation.
+- [The Continuum Monogram](https://www.qorvaynology.com/insights/continuum-identity-system): Designing an identity system with Deep Navy and Crisp White polarity that holds up at 16px favicon scale and print.
+- [Why We Launched Qorvaynology](https://www.qorvaynology.com/insights/qorvayn-way-of-building): How QORVAYN brought its in-house five-person product method to client brands, websites, and web apps.
 
-- [Ryan Zannah](https://ryanzannah.online): Founder & CEO (Product Strategy, Full-Stack Web Apps, AI Automation, Client Architecture).
-- Siyami Muntaha Saba: Co-Founder & Head of Design (Brand Identity, Design Systems, UI/UX Craft, Visual Direction).
-- Tam Zayn: Head of Technology & Product (System Architecture, Product Engineering, Performance & Security).
-- Rahat Ehsan Sufi: Operations & Business (Delivery Operations, Milestone Governance, Client Handover).
-- Shoyetur Rahman Sayel: Design & Software Development (UI/UX & Product Design, Next.js & React 19, TypeScript, Supabase & E-Commerce).
+## Live Products & Ventures
+
+- [Orbyn Live Beta](https://orbyn-drab.vercel.app): Live couples web application engineered by the QORVAYN product team.
+- [SnowVayn Live Store](https://snowvayn.shop): Live dual-season apparel storefront by QORVAYN.
+- [QORVAYN Parent Platform](https://www.qorvayn.tech): Parent technology company uniting RYNEKA, eSkypixx, GoalWear, Orbyn, SnowVayn, and Qorvaynology.
 
 ## Contact & Official Profiles
 
-- [Book a Discovery Call (Cal.com)](https://cal.com/qorvaynology): Free 15–30 minute project discovery call.
-- [Email Qorvaynology](mailto:qorvaynology@gmail.com): Direct project inquiries and briefs.
-- [WhatsApp Business](https://wa.me/8801410831205): +880 1410-831205 (Kushtia & Dhaka, Bangladesh; working worldwide).
-- [GitHub (QORVAYN)](https://github.com/qorvayn): Open-source and studio engineering organization.
+- [Book a Discovery Call](https://cal.com/qorvaynology): Schedule a free 15–30 minute discovery call on Cal.com.
+- [WhatsApp Business](https://wa.me/8801410831205): Direct WhatsApp line for +880 1410-831205.
+- [Ryan Zannah (Founder)](https://ryanzannah.online): Personal portfolio and profile of QORVAYN founder Ryan Zannah.
+- [GitHub (QORVAYN)](https://github.com/qorvayn): Engineering repositories for QORVAYN and Qorvaynology.
 - [LinkedIn](https://www.linkedin.com/company/qorvaynology): Official Qorvaynology company page.
-- [Contra](https://contra.com/qorvaynology): Commission-free international project booking.
+- [Contra](https://contra.com/qorvaynology): Commission-free international booking profile.
 - [Clutch](https://clutch.co/profile/qorvaynology): Agency directory profile.
-- [Linktree](https://linktr.ee/qorvaynology): All official Qorvaynology links.
+- [Linktree](https://linktr.ee/qorvaynology): Directory of all official Qorvaynology channels.

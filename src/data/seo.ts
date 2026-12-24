@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import {
   FAQ_ITEMS,
   INSIGHTS_LIST,
+  InsightArticle,
   PRICING_PACKAGES,
+  ProjectCaseStudy,
   SERVICES_LIST,
   TEAM_MEMBERS,
   VERIFIED_SOCIALS,
@@ -89,6 +91,13 @@ export function buildPageMetadata(routeKey: keyof typeof PAGE_SEO): Metadata {
     description: entry.description,
     alternates: {
       canonical,
+      ...(isHome
+        ? {
+            types: {
+              "text/markdown": `${SITE_URL}/index.md`,
+            },
+          }
+        : {}),
     },
     robots: entry.noindex
       ? {
@@ -152,6 +161,144 @@ function toIsoDate(day: string, month: string, year: string): string {
   const mm = MONTH_MAP[month] || "11";
   const dd = day.padStart(2, "0");
   return `${year}-${mm}-${dd}`;
+}
+
+export function insightIsoDate(article: InsightArticle): string {
+  return toIsoDate(article.day, article.month, article.year);
+}
+
+export function buildProjectJsonLd(project: ProjectCaseStudy) {
+  const canonical = toCanonicalUrl(`/projects/${project.id}`);
+  const isSoftware = project.id === "orbyn";
+  const nodes: Record<string, unknown>[] = [
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Projects",
+          item: `${SITE_URL}/#projects`,
+        },
+        { "@type": "ListItem", position: 3, name: project.title, item: canonical },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: `${project.title} — ${project.badge} Case Study | ${BRAND_NAME}`,
+      description: project.summary,
+      dateModified: "2026-12-24",
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      breadcrumb: { "@id": `${canonical}#breadcrumb` },
+    },
+    {
+      "@type": isSoftware ? "SoftwareApplication" : "CreativeWork",
+      "@id": `${canonical}#work`,
+      name: project.title,
+      headline: project.subtitle,
+      description: project.summary,
+      url: project.liveUrl || canonical,
+      mainEntityOfPage: { "@id": `${canonical}#webpage` },
+      ...(isSoftware
+        ? {
+            applicationCategory: "SocialNetworkingApplication",
+            operatingSystem: "Web",
+          }
+        : {}),
+      ...(project.poster ? { image: `${SITE_URL}${project.poster}` } : {}),
+      creator: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
+
+  if (project.video && project.poster) {
+    nodes.push({
+      "@type": "VideoObject",
+      "@id": `${canonical}#video`,
+      name: `${project.title} — ${project.subtitle}`,
+      description: project.summary,
+      thumbnailUrl: `${SITE_URL}${project.poster}`,
+      contentUrl: `${SITE_URL}${project.video}`,
+      embedUrl: canonical,
+      encodingFormat: "video/mp4",
+      uploadDate: "2026-12-23T00:00:00+06:00",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes,
+  };
+}
+
+export function buildInsightJsonLd(article: InsightArticle) {
+  const canonical = toCanonicalUrl(`/insights/${article.id}`);
+  const published = insightIsoDate(article);
+  const fullBody = article.body.join(" ");
+  const wordCount = fullBody.trim().split(/\s+/).filter(Boolean).length;
+  const isFounder = article.author === "Ryan Zannah";
+  const imageUrl =
+    article.imageKind === "mark"
+      ? `${SITE_URL}/og-image.png`
+      : `${SITE_URL}${article.image}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Studio Notes",
+            item: `${SITE_URL}/#insights`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.title,
+            item: canonical,
+          },
+        ],
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": `${canonical}#article`,
+        headline: article.title,
+        description: article.excerpt,
+        articleSection: article.category,
+        articleBody: fullBody,
+        wordCount,
+        datePublished: published,
+        dateModified: published,
+        inLanguage: "en-US",
+        image: imageUrl,
+        url: canonical,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonical,
+        },
+        author: isFounder
+          ? { "@id": `${SITE_URL}/#person` }
+          : {
+              "@type": "Person",
+              name: article.author,
+              jobTitle: article.authorRole,
+              worksFor: { "@id": `${SITE_URL}/#organization` },
+            },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
 }
 
 export function buildKnowledgeGraphJsonLd() {
@@ -226,19 +373,23 @@ export function buildKnowledgeGraphJsonLd() {
 
   const insightNodes = INSIGHTS_LIST.map((article) => {
     const published = toIsoDate(article.day, article.month, article.year);
+    const articleUrl = toCanonicalUrl(`/insights/${article.id}`);
     const isFounder = article.author === "Ryan Zannah";
     return {
       "@type": "BlogPosting",
-      "@id": `${SITE_URL}/#insight-${article.id}`,
+      "@id": `${articleUrl}#article`,
       headline: article.title,
       description: article.excerpt,
       articleSection: article.category,
       datePublished: published,
       dateModified: published,
       inLanguage: "en-US",
-      image: `${SITE_URL}${article.image}`,
-      url: `${SITE_URL}/#insights`,
-      mainEntityOfPage: { "@id": `${SITE_URL}/#webpage` },
+      image:
+        article.imageKind === "mark"
+          ? `${SITE_URL}/og-image.png`
+          : `${SITE_URL}${article.image}`,
+      url: articleUrl,
+      mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
       author: isFounder
         ? { "@id": `${SITE_URL}/#person` }
         : {

@@ -70,6 +70,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: SITE_URL,
+    types: {
+      "text/markdown": `${SITE_URL}/index.md`,
+    },
   },
   robots: {
     index: true,
@@ -136,11 +139,48 @@ export default function RootLayout({
     "\\u003c"
   );
 
+  const speculationRules = JSON.stringify({
+    prefetch: [
+      {
+        where: {
+          and: [
+            { href_matches: "/*" },
+            { not: { href_matches: "/api/*" } },
+          ],
+        },
+        eagerness: "moderate",
+      },
+    ],
+    prerender: [
+      {
+        where: {
+          or: [
+            { href_matches: "/projects/*" },
+            { href_matches: "/insights/*" },
+          ],
+        },
+        eagerness: "moderate",
+      },
+    ],
+  });
+
   return (
     <html
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/media/orbyn-poster.jpg"
+          fetchPriority="high"
+        />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: speculationRules }}
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <script
           type="application/ld+json"

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -376,9 +377,9 @@ export default function QorvaynologyHomePage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "-3%" }}
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-            className="fixed inset-0 z-50 studio-dark-surface text-white flex flex-col justify-between p-5 pb-12 sm:p-10 h-[100dvh] overflow-y-auto"
+            className="fixed inset-0 z-50 studio-dark-surface text-white flex flex-col justify-between p-4 pb-6 sm:p-10 h-[100dvh] overflow-y-auto"
           >
-            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between border-b border-white/15 pb-3.5 shrink-0">
+            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between border-b border-white/15 pb-3 shrink-0">
               <div className="flex items-center gap-2.5">
                 <ContinuumMark
                   className="w-7 h-7"
@@ -400,10 +401,10 @@ export default function QorvaynologyHomePage() {
               </button>
             </div>
 
-            <div className="max-w-[1354px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 my-auto py-4 sm:py-6">
+            <div className="max-w-[1354px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 my-auto py-3 sm:py-6">
               <nav
                 aria-label="Section directory"
-                className="md:col-span-7 flex flex-col gap-0.5 sm:gap-2"
+                className="md:col-span-7 flex flex-col gap-0 sm:gap-2"
               >
                 {[
                   { idx: "00", label: "Overview", href: "#top" },
@@ -420,7 +421,7 @@ export default function QorvaynologyHomePage() {
                     key={item.idx}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="group flex items-baseline gap-3.5 py-1 text-xl sm:text-3xl font-display font-semibold tracking-[-0.03em] text-white/80 hover:text-white transition-colors"
+                    className="group flex items-baseline gap-3.5 py-0.5 sm:py-1 text-lg sm:text-3xl font-display font-semibold tracking-[-0.03em] text-white/80 hover:text-white transition-colors"
                   >
                     <span className="font-mono-tech text-[11px] text-[#60A5FA] opacity-80">
                       /{item.idx}
@@ -476,11 +477,11 @@ export default function QorvaynologyHomePage() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-white/15">
-                  <div className="font-mono-tech text-[10px] text-white/50 mb-2">
+                <div className="mt-3.5 sm:mt-5 pt-3 sm:pt-4 border-t border-white/15">
+                  <div className="font-mono-tech text-[10px] text-white/50 mb-1.5">
                     OFFICIAL PROFILES
                   </div>
-                  <div className="flex flex-wrap gap-x-3.5 gap-y-2 text-xs text-white/80">
+                  <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-xs text-white/80">
                     {VERIFIED_SOCIALS.map((s) => (
                       <a
                         key={s.label}
@@ -497,7 +498,7 @@ export default function QorvaynologyHomePage() {
               </div>
             </div>
 
-            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-white/45 pt-4 border-t border-white/15 shrink-0">
+            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-white/45 pt-3 border-t border-white/15 shrink-0">
               <span>QORVAYNOLOGY® · EST. NOV 2026</span>
               <span>QORVAYN · BANGLADESH</span>
             </div>
@@ -573,7 +574,7 @@ export default function QorvaynologyHomePage() {
                       href="#services"
                       onMouseEnter={() => setActiveHeroService(srv.id)}
                       onClick={() => setOpenServiceId(srv.id)}
-                      className="group flex items-center justify-between text-xs sm:text-sm font-medium text-white/85 hover:text-white py-1.5 border-b border-white/10 transition-colors"
+                      className="group flex items-center justify-between text-xs sm:text-sm font-medium text-white/85 hover:text-white min-h-[40px] py-2 border-b border-white/10 transition-colors"
                     >
                       <span className="flex items-center gap-2.5">
                         <span className="font-mono-tech text-[10px] text-[#60A5FA]">
@@ -801,7 +802,7 @@ export default function QorvaynologyHomePage() {
                   <button
                     type="button"
                     onClick={() => setCurrency("USD")}
-                    className={`px-3 py-1 font-mono-tech text-[10px] transition-colors cursor-pointer ${
+                    className={`min-h-[38px] sm:min-h-[32px] px-3.5 py-1.5 font-mono-tech text-[10px] transition-colors cursor-pointer ${
                       currency === "USD"
                         ? "bg-[#0A1633] text-white"
                         : "text-[#525D73] hover:text-[#0A1633]"
@@ -812,7 +813,7 @@ export default function QorvaynologyHomePage() {
                   <button
                     type="button"
                     onClick={() => setCurrency("BDT")}
-                    className={`px-3 py-1 font-mono-tech text-[10px] transition-colors cursor-pointer ${
+                    className={`min-h-[38px] sm:min-h-[32px] px-3.5 py-1.5 font-mono-tech text-[10px] transition-colors cursor-pointer ${
                       currency === "BDT"
                         ? "bg-[#1E3A8A] text-white"
                         : "text-[#525D73] hover:text-[#0A1633]"
@@ -1009,7 +1010,7 @@ export default function QorvaynologyHomePage() {
                         key={cat.filter}
                         type="button"
                         onClick={() => setSelectedProjectCategory(cat.filter)}
-                        className={`px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] border transition-colors cursor-pointer ${
+                        className={`min-h-[40px] sm:min-h-[34px] px-3.5 py-2 font-mono-tech text-[10px] tracking-[0.14em] border transition-colors cursor-pointer ${
                           active
                             ? "bg-[#2563EB] text-white border-[#2563EB]"
                             : "bg-[#050B1C]/80 text-white/70 border-white/15 hover:border-white/40 hover:text-white"
@@ -1045,11 +1046,19 @@ export default function QorvaynologyHomePage() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                       <span className="hidden sm:inline font-mono-tech text-[10px] text-white/55">
                         {project.dateLabel}
                       </span>
-                      <span className="font-mono-tech text-[10px] px-2.5 py-1 bg-[#1E3A8A]/45 border border-[#2563EB]/40 text-white group-hover:bg-[#2563EB] transition-colors">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-mono-tech text-[10px] px-2.5 py-1.5 min-h-[34px] inline-flex items-center gap-1 border border-white/15 text-white/75 hover:border-white hover:text-white transition-colors"
+                      >
+                        <span>PAGE</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                      <span className="font-mono-tech text-[10px] px-2.5 py-1.5 min-h-[34px] inline-flex items-center bg-[#1E3A8A]/45 border border-[#2563EB]/40 text-white group-hover:bg-[#2563EB] transition-colors">
                         CASE STUDY →
                       </span>
                     </div>
@@ -1156,7 +1165,7 @@ export default function QorvaynologyHomePage() {
                     <button
                       type="button"
                       onClick={() => setCurrency("USD")}
-                      className={`px-3.5 py-1 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                      className={`min-h-[38px] sm:min-h-[32px] px-3.5 py-1.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
                         currency === "USD"
                           ? "bg-white text-[#0A1633] font-semibold"
                           : "text-white/75 hover:text-white"
@@ -1167,7 +1176,7 @@ export default function QorvaynologyHomePage() {
                     <button
                       type="button"
                       onClick={() => setCurrency("BDT")}
-                      className={`px-3.5 py-1 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                      className={`min-h-[38px] sm:min-h-[32px] px-3.5 py-1.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
                         currency === "BDT"
                           ? "bg-[#2563EB] text-white font-semibold"
                           : "text-white/75 hover:text-white"
@@ -1522,7 +1531,7 @@ export default function QorvaynologyHomePage() {
                       onClick={() =>
                         openContactWith("Monthly Care Plan / Growth Retainer")
                       }
-                      className="px-4 py-2 border border-[#2563EB]/60 bg-[#0F2557]/80 hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10px] tracking-[0.14em] transition-colors cursor-pointer"
+                      className="min-h-[42px] px-4 py-2.5 border border-[#2563EB]/60 bg-[#0F2557]/80 hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10px] tracking-[0.14em] transition-colors cursor-pointer"
                     >
                       INQUIRE CARE PLAN →
                     </button>
@@ -1736,7 +1745,7 @@ export default function QorvaynologyHomePage() {
                         prev === 0 ? TEAM_MEMBERS.length - 1 : prev - 1
                       )
                     }
-                    className="px-3 py-1.5 border border-white/20 hover:border-white font-mono-tech text-[10px] text-white/85 hover:text-white transition-colors cursor-pointer"
+                    className="min-h-[40px] px-3.5 py-2 border border-white/20 hover:border-white font-mono-tech text-[10px] text-white/85 hover:text-white transition-colors cursor-pointer"
                   >
                     ← PREV
                   </button>
@@ -1747,7 +1756,7 @@ export default function QorvaynologyHomePage() {
                         prev === TEAM_MEMBERS.length - 1 ? 0 : prev + 1
                       )
                     }
-                    className="px-3 py-1.5 border border-white/20 hover:border-white font-mono-tech text-[10px] text-white/85 hover:text-white transition-colors cursor-pointer"
+                    className="min-h-[40px] px-3.5 py-2 border border-white/20 hover:border-white font-mono-tech text-[10px] text-white/85 hover:text-white transition-colors cursor-pointer"
                   >
                     NEXT →
                   </button>
@@ -1989,10 +1998,20 @@ export default function QorvaynologyHomePage() {
                     <div className="text-xs font-medium text-[#0A1633]">
                       {article.author}
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#1E3A8A] group-hover:translate-x-1 transition-transform">
-                      <span>READ NOTE</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href={`/insights/${article.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#525D73] hover:text-[#2563EB] transition-colors min-h-[36px]"
+                      >
+                        <span>ARTICLE</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </Link>
+                      <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#1E3A8A] group-hover:translate-x-1 transition-transform">
+                        <span>READ NOTE</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -2061,7 +2080,7 @@ export default function QorvaynologyHomePage() {
                             aria-controls={panelId}
                             onClick={() => toggleFaq(faq.id)}
                             onKeyDown={(e) => handleFaqKeyDown(e, idx)}
-                            className="w-full flex items-center justify-between gap-5 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                            className="w-full min-h-[44px] py-1 flex items-center justify-between gap-5 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
                           >
                             <span className="flex items-baseline gap-3">
                               <span className="font-mono-tech text-[10px] text-[#1E3A8A]">
@@ -2173,7 +2192,7 @@ export default function QorvaynologyHomePage() {
                 href="https://cal.com/qorvaynology"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3.5 inline-flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10px] tracking-[0.14em] transition-colors"
+                className="mt-3.5 min-h-[42px] inline-flex items-center gap-2 px-4 py-2.5 bg-[#2563EB] hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10px] tracking-[0.14em] transition-colors"
               >
                 <span>BOOK ON CAL.COM</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

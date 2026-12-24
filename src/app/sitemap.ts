@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { PAGE_SEO, toCanonicalUrl } from "@/data/seo";
+import { INSIGHTS_LIST, PROJECTS_LIST } from "@/data/studioData";
+import { PAGE_SEO, insightIsoDate, toCanonicalUrl } from "@/data/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(PAGE_SEO)
+  const staticPages: MetadataRoute.Sitemap = Object.values(PAGE_SEO)
     .filter(
       (entry) =>
         !entry.noindex &&
@@ -15,4 +16,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: entry.changeFrequency,
       priority: entry.priority,
     }));
+
+  const projectPages: MetadataRoute.Sitemap = PROJECTS_LIST.map((project) => ({
+    url: toCanonicalUrl(`/projects/${project.id}`),
+    lastModified: "2026-12-24",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const insightPages: MetadataRoute.Sitemap = INSIGHTS_LIST.map((article) => ({
+    url: toCanonicalUrl(`/insights/${article.id}`),
+    lastModified: insightIsoDate(article),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...projectPages, ...insightPages];
 }
