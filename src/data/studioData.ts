@@ -223,7 +223,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     shortLabel: "Figma Systems & Prototypes",
     timeline: "1–3 weeks",
     usdRange: "$500 – $2,500",
-    bdtRange: "৳30,000 – ৳1,20,000",
+    bdtRange: "৳20,000 – ৳1,00,000",
     summary:
       "Clean interface architecture in Figma that turns complex workflows into clear, developer-ready product screens.",
     deliverables: [
@@ -259,7 +259,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     shortLabel: "Next.js 16, React 19 & Supabase",
     timeline: "4–10 weeks",
     usdRange: "$3,000 – $12,000+",
-    bdtRange: "৳2,00,000+",
+    bdtRange: "৳1,20,000 – ৳4,80,000+",
     summary:
       "End-to-end discovery, UI/UX, and full-stack Next.js 16 + TypeScript + Supabase engineering for SaaS MVPs and custom web apps.",
     deliverables: [
@@ -277,7 +277,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     shortLabel: "Internal Tools & AI Assistants",
     timeline: "1–3 weeks",
     usdRange: "$500 – $3,000",
-    bdtRange: "৳30,000 – ৳1,50,000",
+    bdtRange: "৳20,000 – ৳1,20,000",
     summary:
       "Practical AI integrations and automated internal tools that remove repetitive manual work for lean teams.",
     deliverables: [
@@ -517,9 +517,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
         tierName: "Basic",
         subtitle: "Clickable Prototype + Frontend MVP UI",
         usd: "$3,000",
-        bdt: "৳2,00,000",
+        bdt: "৳1,20,000",
         usdAmount: 3000,
-        bdtAmount: 200000,
+        bdtAmount: 120000,
         features: [
           "Product discovery workshop & user flow architecture",
           "Complete Figma UI/UX design system & prototype",
@@ -531,9 +531,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
         tierName: "Standard",
         subtitle: "Full-Stack MVP (Auth + Database + Flows)",
         usd: "$6,000",
-        bdt: "৳3,80,000",
+        bdt: "৳2,40,000",
         usdAmount: 6000,
-        bdtAmount: 380000,
+        bdtAmount: 240000,
         features: [
           "Everything in Basic + Supabase Auth & PostgreSQL schema",
           "Core product workflows, dashboard & user roles (RLS)",
@@ -545,9 +545,9 @@ export const PRICING_PACKAGES: PricingPackage[] = [
         tierName: "Premium",
         subtitle: "Production SaaS + Realtime / AI Modules",
         usd: "$12,000+",
-        bdt: "৳7,50,000+",
+        bdt: "৳4,80,000+",
         usdAmount: 12000,
-        bdtAmount: 750000,
+        bdtAmount: 480000,
         features: [
           "Multi-module production web app (Realtime, AI, admin portal)",
           "Custom API integrations, automated workflows & audit logs",

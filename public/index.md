@@ -16,10 +16,10 @@
 ## Capabilities & Transparent Pricing
 
 1. **[Brand Identity](https://www.qorvaynology.com/services/brand-identity)** — `$400 – $1,200` / `৳25,000 – ৳60,000` (1–2 weeks): Primary mark, wordmark, dark/light colour polarity, typography rules, brand book PDF, social launch kit.
-2. **[UI/UX & Product Design](https://www.qorvaynology.com/services/ui-ux-design)** — `$500 – $2,500` / `৳30,000 – ৳1,20,000` (1–3 weeks): User flows, tokenized Figma design system, desktop/mobile prototypes, developer specs.
+2. **[UI/UX & Product Design](https://www.qorvaynology.com/services/ui-ux-design)** — `$500 – $2,500` / `৳20,000 – ৳1,00,000` (1–3 weeks): User flows, tokenized Figma design system, desktop/mobile prototypes, developer specs.
 3. **[Launch Websites & E-Commerce](https://www.qorvaynology.com/services/ecommerce-development)** — Launch Websites `$800 – $2,500` (`৳35,000 – ৳1,00,000`), E-Commerce `$1,000 – $4,000` (`৳40,000 – ৳1,20,000`) (2–4 weeks): Custom Next.js 16, React 19, Tailwind CSS, local (bKash/SSLCommerz) or Stripe payments, technical SEO, 30-day support.
-4. **[Full-Stack Web Apps & MVPs](https://www.qorvaynology.com/services/nextjs-web-apps)** — `$3,000 – $12,000+` / `৳2,00,000+` (4–10 weeks): Discovery, PostgreSQL & Supabase Auth/RLS, Next.js 16 App Router + TypeScript, Vercel production deployment.
-5. **AI Workflow Automation** — `$500 – $3,000` / `৳30,000 – ৳1,50,000` (1–3 weeks): Custom domain AI assistants, lead triage, document workflows, cost-controlled model routing.
+4. **[Full-Stack Web Apps & MVPs](https://www.qorvaynology.com/services/nextjs-web-apps)** — `$3,000 – $12,000+` / `৳1,20,000 – ৳4,80,000+` (4–10 weeks): Discovery, PostgreSQL & Supabase Auth/RLS, Next.js 16 App Router + TypeScript, Vercel production deployment.
+5. **AI Workflow Automation** — `$500 – $3,000` / `৳20,000 – ৳1,20,000` (1–3 weeks): Custom domain AI assistants, lead triage, document workflows, cost-controlled model routing.
 6. **Care Plan & Growth Retainer** — Care Plan `$100/month` (`৳3,000/month`) for hosting help, updates, fixes & uptime checks; Growth Retainer `$500 – $2,000/month` (`৳20,000 – ৳60,000/month`).
 
 ## Payment Milestones
