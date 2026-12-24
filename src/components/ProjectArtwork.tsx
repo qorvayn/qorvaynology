@@ -23,6 +23,8 @@ const MEDIA_MAP: Record<string, MediaConfig> = {
     pill: "ORBYN · LIVE BETA",
     title: "Orbyn",
     caption: "24h timezone dial, two skies & realtime couples app (Next.js 15)",
+    liveUrl: "https://orbyn-drab.vercel.app",
+    liveLabel: "orbyn-drab.vercel.app",
   },
   "qorvayn-ecosystem": {
     video: "/media/qorvayn-demo.mp4",
@@ -38,9 +40,11 @@ const MEDIA_MAP: Record<string, MediaConfig> = {
     poster: "/media/snowvayn-winter-poster.jpg",
     altVideo: "/media/snowvayn-pdp.mp4",
     altPoster: "/media/snowvayn-pdp-poster.jpg",
-    pill: "SNOWVAYN / SUNVAYN · IN PROGRESS",
+    pill: "SNOWVAYN · LIVE STORE",
     title: "SnowVayn / SunVayn",
     caption: "Dark winter storefront & light ice-white product showcase",
+    liveUrl: "https://snowvayn.shop",
+    liveLabel: "snowvayn.shop",
   },
   "qorvaynology-continuum": {
     pill: "CONTINUUM · BRAND SYSTEM",

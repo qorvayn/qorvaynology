@@ -16,7 +16,7 @@ export interface ProjectCaseStudy {
   title: string;
   subtitle: string;
   category: string;
-  badge: "Live Beta" | "Parent Ecosystem" | "In Progress" | "Brand System" | "Concept";
+  badge: "Live Beta" | "Live Store" | "Parent Ecosystem" | "In Progress" | "Brand System" | "Concept";
   dateLabel: string;
   year: string;
   clientOrOwner: string;
@@ -95,11 +95,11 @@ export const HERO_SERVICES = [
 
 export const STUDIO_FACTS = [
   {
-    value: "04",
-    sup: "+",
+    value: "05",
+    sup: "",
     title: "QORVAYN Products & Ventures",
     description:
-      "Built by the team shipping Orbyn (live couples web app), SnowVayn / SunVayn seasonal commerce, and the QORVAYN ecosystem.",
+      "Built by the team shipping RYNEKA, eSkypixx, GoalWear, Orbyn (live couples web app), and SnowVayn (live at snowvayn.shop).",
   },
   {
     value: "30",
@@ -242,7 +242,7 @@ export const PROJECTS_LIST: ProjectCaseStudy[] = [
     stack: "Next.js 15, React 19, TypeScript, Tailwind CSS, Supabase Realtime, Vercel",
     video: "/media/orbyn-demo.mp4",
     poster: "/media/orbyn-poster.jpg",
-    liveUrl: "https://cal.com/qorvaynology",
+    liveUrl: "https://orbyn-drab.vercel.app",
     summary:
       "Orbyn is QORVAYN's consumer web application in live beta. It gives long-distance couples a calm, private shared space with a live 24h timezone dial, two skies, daily questions, voice notes, shared memories, an AI date planner, and a two-person photobooth.",
     problemAndGoal:
@@ -293,7 +293,7 @@ export const PROJECTS_LIST: ProjectCaseStudy[] = [
     title: "SnowVayn / SunVayn",
     subtitle: "Dual-Season Apparel Brand & Adaptive Storefront",
     category: "Brand Identity & E-Commerce Architecture",
-    badge: "In Progress",
+    badge: "Live Store",
     dateLabel: "Oct 2026",
     year: "2026",
     clientOrOwner: "QORVAYN Apparel Division",
@@ -303,6 +303,7 @@ export const PROJECTS_LIST: ProjectCaseStudy[] = [
     poster: "/media/snowvayn-winter-poster.jpg",
     altVideo: "/media/snowvayn-pdp.mp4",
     altPoster: "/media/snowvayn-pdp-poster.jpg",
+    liveUrl: "https://snowvayn.shop",
     summary:
       "A clothing brand with two seasonal identities: SnowVayn for winter collections and SunVayn for summer, powered by a storefront that shifts between dark alpine winter and crisp ice-white product views.",
     problemAndGoal:
@@ -315,7 +316,7 @@ export const PROJECTS_LIST: ProjectCaseStudy[] = [
     metrics: [
       { label: "Seasonal Modes", value: "02", note: "SnowVayn dark winter & light ice-white product view" },
       { label: "Architecture", value: "Tokenized", note: "Zero-rebuild seasonal visual switching" },
-      { label: "Status", value: "In Progress", note: "Active build by the QORVAYN product team" },
+      { label: "Status", value: "Live Store", note: "SnowVayn live at snowvayn.shop; SunVayn summer mode in roadmap" },
     ],
   },
   {
@@ -765,7 +766,7 @@ export const INSIGHTS_LIST: InsightArticle[] = [
     author: "Ryan Zannah",
     authorRole: "Founder & CEO",
     body: [
-      "Qorvaynology combines QORVAYN with '-ology', meaning the method behind how we build. After founding QORVAYN on 10 March 2026, our focus was shipping our own products, starting with Orbyn (live beta) and SnowVayn / SunVayn (in progress).",
+      "Qorvaynology combines QORVAYN with '-ology', meaning the method behind how we build. After founding QORVAYN on 10 March 2026, our focus was shipping our own products, starting with Orbyn (live beta) and SnowVayn (live at snowvayn.shop).",
       "Founders and local business owners kept asking who designed our brands and engineered our web stack. They were tired of hiring disconnected freelancers with nobody accountable for the finished product.",
       "We launched Qorvaynology in November 2026 to solve that gap. One five-person pod handles strategy, brand identity, Figma UI/UX, and Next.js 16 + Supabase engineering, with weekly Friday demos and 30 days of included post-launch support.",
     ],
@@ -790,7 +791,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Studio",
     question: "What does 'Qorvaynology' mean, and how does it relate to QORVAYN?",
     answer:
-      "QORVAYN is our parent technology company (founded 10 March 2026 in Bangladesh), where we build our own products like Orbyn (Live Beta) and SnowVayn / SunVayn (In Progress). '-ology' means the study or method of something, so Qorvaynology (launched November 2026) is the QORVAYN way of building offered to client businesses.",
+      "QORVAYN is our parent technology company (founded 10 March 2026 in Bangladesh), where we build our own products like Orbyn (Live Beta) and SnowVayn (live at snowvayn.shop). '-ology' means the study or method of something, so Qorvaynology (launched November 2026) is the QORVAYN way of building offered to client businesses.",
   },
   {
     id: "pricing-payments",

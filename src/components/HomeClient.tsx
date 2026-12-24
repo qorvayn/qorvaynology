@@ -116,7 +116,7 @@ const DELIVERY_STAGES = [
     artifacts: [
       "Written 3-tier scope & investment breakdown (USD or BDT)",
       "Stack recommendation (Next.js 16, Supabase, Figma)",
-      "Clear payment rule: under $3,000 (৳3,00,000) = 50/50 · $3,000+ = 40/30/30",
+      "Clear payment rule: under $3,000 (৳3,00,000) = 50/50 · $3,000+ (৳3,00,000+) = 40/30/30",
       "Shared project channel (WhatsApp, Slack, or Discord)",
     ],
   },
@@ -298,7 +298,8 @@ export default function QorvaynologyHomePage() {
   const totalEstimate = currency === "USD" ? totalEstimateUsd : totalEstimateBdt;
 
   // One payment rule everywhere: under $3,000 (৳3,00,000) = 50/50; $3,000+ (৳3,00,000+) = 40/30/30
-  const isThreeMilestone = totalEstimateUsd >= 3000;
+  const isThreeMilestone =
+    currency === "USD" ? totalEstimateUsd >= 3000 : totalEstimateBdt >= 300000;
   const milestoneHeading =
     currency === "USD"
       ? isThreeMilestone
@@ -756,16 +757,16 @@ export default function QorvaynologyHomePage() {
                       {
                         idx: "02",
                         name: "Orbyn",
-                        role: "Shared web app for long-distance couples (6 realtime modules)",
+                        role: "Shared web app for long-distance couples (orbyn-drab.vercel.app)",
                         status: "Live Beta",
-                        href: null,
+                        href: "https://orbyn-drab.vercel.app",
                       },
                       {
                         idx: "03",
                         name: "SnowVayn / SunVayn",
-                        role: "Seasonal winter & summer apparel storefront",
-                        status: "In Progress",
-                        href: null,
+                        role: "Seasonal winter & summer apparel storefront (snowvayn.shop)",
+                        status: "Live Store",
+                        href: "https://snowvayn.shop",
                       },
                       {
                         idx: "04",
@@ -1039,7 +1040,7 @@ export default function QorvaynologyHomePage() {
 
               <div className="lg:col-span-6 flex flex-col lg:items-end justify-end gap-3">
                 <p className="text-xs sm:text-sm text-white/70 max-w-[440px] lg:text-right">
-                  Real QORVAYN products in live beta and active development,
+                  Real QORVAYN products shipped live (Orbyn, SnowVayn, QORVAYN),
                   plus clearly labeled studio concept work.
                 </p>
                 <div className="flex flex-wrap gap-1.5">
