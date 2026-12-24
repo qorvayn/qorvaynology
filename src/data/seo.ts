@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { FAQ_ITEMS, SERVICES_LIST, VERIFIED_SOCIALS } from "@/data/studioData";
+import {
+  FAQ_ITEMS,
+  PRICING_PACKAGES,
+  SERVICES_LIST,
+  VERIFIED_SOCIALS,
+} from "@/data/studioData";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.qorvaynology.com"
@@ -38,17 +43,15 @@ export interface PageSeoEntry {
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   "/": {
     path: "/",
-    // 58 chars (within 50-60 standard)
-    title: "Qorvaynology® — Design & Web App Studio | Built by QORVAYN",
-    // 155 chars (within 140-160 standard)
+    title: "Qorvaynology® | Design & Web App Studio by QORVAYN",
     description:
-      "Qorvaynology is QORVAYN's design and technology studio in Bangladesh, crafting brand identities, Figma UI/UX, and full-stack Next.js and Supabase web apps.",
-    lastModified: "2026-03-17",
+      "Qorvaynology is QORVAYN's design and technology studio in Bangladesh, crafting brand identities, Figma UI/UX, and full-stack Next.js 16 and Supabase web apps.",
+    lastModified: "2026-12-24",
     changeFrequency: "weekly",
     priority: 1.0,
     noindex: false,
     ogImage: "/og-image.png",
-    ogAlt: "Qorvaynology® — Design & Technology Studio built by QORVAYN",
+    ogAlt: "Qorvaynology® Design & Technology Studio built by QORVAYN",
   },
 };
 
@@ -146,7 +149,7 @@ export function buildKnowledgeGraphJsonLd() {
         },
         image: `${SITE_URL}/og-image.png`,
         description: homeSeo.description,
-        foundingDate: "2026-03-10",
+        foundingDate: "2026-11",
         email: "qorvaynology@gmail.com",
         telephone: "+8801410831205",
         priceRange: "$$",
@@ -186,15 +189,33 @@ export function buildKnowledgeGraphJsonLd() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Qorvaynology Design & Technology Services",
-          itemListElement: SERVICES_LIST.map((srv, idx) => ({
-            "@type": "Offer",
-            position: idx + 1,
-            itemOffered: {
-              "@type": "Service",
-              name: srv.title,
-              description: srv.summary,
-            },
-          })),
+          itemListElement: [
+            ...SERVICES_LIST.map((srv, idx) => ({
+              "@type": "Offer",
+              position: idx + 1,
+              itemOffered: {
+                "@type": "Service",
+                name: srv.title,
+                description: `${srv.summary} Typical range: ${srv.usdRange} / ${srv.bdtRange}.`,
+              },
+            })),
+            ...PRICING_PACKAGES.map((pkg, idx) => ({
+              "@type": "Offer",
+              position: SERVICES_LIST.length + idx + 1,
+              priceCurrency: "USD",
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: pkg.tiers[0]?.usdAmount,
+                maxPrice: pkg.tiers[pkg.tiers.length - 1]?.usdAmount,
+                priceCurrency: "USD",
+              },
+              itemOffered: {
+                "@type": "Service",
+                name: pkg.name,
+                description: pkg.summary,
+              },
+            })),
+          ],
         },
       },
       {
@@ -203,7 +224,7 @@ export function buildKnowledgeGraphJsonLd() {
         name: "Ryan Zannah",
         jobTitle: "Founder & CEO",
         url: SITE_URL,
-        image: `${SITE_URL}/brand/qorvaynology-profile-picture.png`,
+        image: `${SITE_URL}/team/ryan-zannah.jpg`,
         worksFor: {
           "@type": "Organization",
           "@id": `${PARENT_ORG_URL}/#organization`,

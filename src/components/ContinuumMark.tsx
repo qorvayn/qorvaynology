@@ -1,9 +1,12 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 export function ContinuumMark({
   className = "w-7 h-7",
   strokeColor = "currentColor",
-  accentColor = "#2E6BFF",
+  accentColor = "#2563EB",
 }: {
   className?: string;
   strokeColor?: string;
@@ -41,83 +44,76 @@ export function ContinuumMark({
   );
 }
 
-export function CelestialCross({
-  className = "w-5 h-5",
-}: {
-  className?: string;
-}) {
+export function RegisteredMark({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36.001 36.001"
-      fill="currentColor"
-      className={className}
+    <sup
       aria-hidden="true"
+      className={`font-display font-medium leading-none align-super select-none ${className}`}
     >
-      <path d="M 16.808 1.039 C 17 -0.346 19.001 -0.346 19.193 1.039 L 20.423 9.93 C 20.83 12.864 23.137 15.171 26.071 15.578 L 34.962 16.808 C 36.347 17 36.347 19.001 34.962 19.193 L 26.071 20.423 C 23.137 20.83 20.83 23.137 20.423 26.071 L 19.193 34.962 C 19.001 36.347 17 36.347 16.808 34.962 L 15.578 26.071 C 15.171 23.137 12.864 20.83 9.93 20.423 L 1.039 19.193 C -0.346 19.001 -0.346 17 1.039 16.808 L 9.93 15.578 C 12.864 15.171 15.171 12.864 15.578 9.93 Z" />
-    </svg>
+      ®
+    </sup>
   );
 }
 
 export function TeamAvatar({
   initials,
   name,
-  tone = "from-[#2E6BFF]/45 via-[#0B1020] to-[#03050C]",
+  photo,
+  alt,
+  tone = "from-[#2563EB]/40 via-[#0B1020] to-[#040711]",
   size = "md",
   active = false,
 }: {
   initials: string;
   name: string;
+  photo?: string;
+  alt?: string;
   tone?: string;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   active?: boolean;
 }) {
-  const sizeClasses = {
-    xs: "w-8 h-8 text-[10px]",
-    sm: "w-10 h-10 text-xs",
-    md: "w-12 h-12 text-sm",
-    lg: "w-20 h-20 text-xl",
-    xl: "w-48 h-48 md:w-64 md:h-64 text-4xl md:text-5xl",
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [photo]);
+
+  const sizeConfig = {
+    xs: { cls: "w-7 h-7 text-[10px]", sizes: "28px" },
+    sm: { cls: "w-10 h-10 text-xs", sizes: "40px" },
+    md: { cls: "w-12 h-12 text-sm", sizes: "48px" },
+    lg: { cls: "w-20 h-20 text-xl", sizes: "80px" },
+    xl: { cls: "w-32 h-32 md:w-40 md:h-40 text-3xl", sizes: "160px" },
   }[size];
+
+  const showPhoto = Boolean(photo) && !imgFailed;
 
   return (
     <div
       title={name}
-      className={`relative rounded-full overflow-hidden flex items-center justify-center select-none bg-gradient-to-br ${tone} ${sizeClasses} ${
+      className={`relative rounded-full overflow-hidden flex items-center justify-center shrink-0 select-none bg-gradient-to-br ${tone} ${sizeConfig.cls} ${
         active
-          ? "ring-2 ring-[#2E6BFF] shadow-[0_0_55px_rgba(46,107,255,0.35)]"
+          ? "ring-2 ring-[#2563EB] shadow-[0_0_24px_rgba(37,99,235,0.35)]"
           : "ring-1 ring-white/20"
-      } transition-all duration-500`}
+      } transition-all duration-300`}
     >
-      {/* Lunar shadow texture overlay matching Astra's Team portraits */}
-      <img
-        src="/astra/moon-shadow.png"
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-overlay pointer-events-none"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_28%,rgba(255,255,255,0.28),transparent_62%)]" />
-      <svg
-        viewBox="0 0 100 100"
-        className="absolute inset-0 w-full h-full opacity-35"
-        fill="none"
+      <span
+        aria-hidden={showPhoto}
+        className="relative z-10 font-display font-semibold tracking-tight text-white"
       >
-        <circle cx="50" cy="36" r="16" fill="currentColor" className="text-white/60" />
-        <path
-          d="M20 92 C20 68, 80 68, 80 92"
-          fill="currentColor"
-          className="text-white/50"
-        />
-        <circle
-          cx="50"
-          cy="50"
-          r="46"
-          stroke="currentColor"
-          strokeWidth="0.75"
-          className="text-white/30"
-        />
-      </svg>
-      <span className="relative z-10 font-display font-semibold tracking-tight text-white">
         {initials}
       </span>
+
+      {showPhoto && photo && (
+        <Image
+          src={photo}
+          alt={alt || `${name}, Qorvaynology`}
+          fill
+          sizes={sizeConfig.sizes}
+          onError={() => setImgFailed(true)}
+          className="object-cover object-top z-20"
+        />
+      )}
     </div>
   );
 }

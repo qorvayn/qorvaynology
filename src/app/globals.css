@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cosmos: #040711;
+  --bg-dark: #040711;
   --bg-navy: #0b1020;
   --bg-white: #ffffff;
   --ink-navy: #0b1020;
@@ -11,29 +11,30 @@
 }
 
 html {
-  scroll-behavior: auto;
-  background-color: var(--bg-cosmos);
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  background-color: var(--bg-dark);
   color: #ffffff;
   font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   overflow-x: clip;
 }
 
 body {
   overflow-x: clip;
-  background-color: var(--bg-cosmos);
+  background-color: var(--bg-dark);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #1e40af;
+  background-color: #2563eb;
   color: #ffffff;
 }
 
 .font-display {
   font-family: var(--font-display), var(--font-sans), "Plus Jakarta Sans", "Inter", sans-serif;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.038em;
 }
 
 .font-mono-tech {
@@ -42,51 +43,32 @@ body {
   text-transform: uppercase;
 }
 
-/* Deep Cosmic Black + Signature Midnight Navy Blue theme surface */
+/* Dark Navy Studio Surface */
+.studio-dark-surface,
 .cosmos-surface {
   background-color: #050b1c;
   background-image:
-    radial-gradient(ellipse 78% 62% at 74% 30%, rgba(30, 64, 175, 0.48) 0%, rgba(11, 27, 70, 0.56) 52%, transparent 84%),
-    radial-gradient(ellipse 62% 52% at 22% 78%, rgba(37, 99, 235, 0.28) 0%, rgba(7, 18, 46, 0.45) 55%, transparent 78%);
+    radial-gradient(ellipse 75% 58% at 76% 24%, rgba(37, 99, 235, 0.22) 0%, rgba(11, 27, 70, 0.42) 52%, transparent 84%),
+    radial-gradient(ellipse 60% 50% at 18% 82%, rgba(30, 58, 138, 0.2) 0%, transparent 72%);
 }
 
-/* Crisp White + Subtle Ice-Navy Architectural Surface */
+/* Architectural 1px Blueprint Grid Backdrop */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Crisp White Editorial Surface */
 .paper-surface {
   position: relative;
   background-color: #ffffff;
   color: #0a1633;
-  background-image: linear-gradient(180deg, #ffffff 0%, #f1f5ff 50%, #ffffff 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, #f6f8ff 50%, #ffffff 100%);
 }
 
-/* Subtle film noise overlay matching Astra's Noize layer */
-.noise-overlay {
-  background-image: url("/astra/noise.gif");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  opacity: 0.03;
-  pointer-events: none;
-}
-
-@keyframes tickerScroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-ticker {
-  display: flex;
-  width: max-content;
-  animation: tickerScroll 26s linear infinite;
-}
-
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
-/* Custom minimal scrollbar in Navy + Black */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

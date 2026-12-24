@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Calendar, Check, Mail, Phone, X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { InsightArticle } from "@/data/studioData";
 import { ContinuumMark } from "./ContinuumMark";
+import { ProjectBriefForm } from "./ProjectBriefForm";
 
 export function InsightModal({
   article,
@@ -29,6 +30,9 @@ export function InsightModal({
       {article && (
         <motion.div
           key="insight-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={article.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -84,8 +88,7 @@ export function InsightModal({
 
               <div className="mt-4 flex items-center gap-3 text-xs text-black/65 pb-6 border-b border-black/10">
                 <span className="font-medium text-[#0B1020]">{article.author}</span>
-                <span>—</span>
-                <span>{article.authorRole}, Qorvaynology</span>
+                <span>{article.authorRole} · Qorvaynology</span>
               </div>
 
               <div className="mt-8 space-y-5 text-sm sm:text-base text-black/80 leading-relaxed">
@@ -125,7 +128,7 @@ export function InsightModal({
                 <button
                   onClick={() => {
                     onClose();
-                    onOpenContact(`Discovery Call — Read "${article.title}"`);
+                    onOpenContact(`Discovery Call: Read "${article.title}"`);
                   }}
                   className="inline-flex items-center gap-2.5 bg-[#0B1020] text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-[#1E293B] transition-colors cursor-pointer"
                 >
@@ -150,17 +153,6 @@ export function ContactModal({
   initialSubject?: string;
   onClose: () => void;
 }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [service, setService] = useState(initialSubject || "Full-Stack Web App / MVP");
-  const [budget, setBudget] = useState("$1,200 – $3,500");
-  const [details, setDetails] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (initialSubject) setService(initialSubject);
-  }, [initialSubject]);
-
   useEffect(() => {
     if (!isOpen) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -170,21 +162,14 @@ export function ContactModal({
     return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Qorvaynology Project Brief: ${service} (${name})`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPackage / Scope: ${service}\nEstimated Budget: ${budget}\n\nProject Details:\n${details}\n\n— Sent from qorvaynology.com`
-    );
-    window.open(`mailto:qorvaynology@gmail.com?subject=${subject}&body=${body}`, "_blank");
-    setSubmitted(true);
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
           key="contact-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-modal-heading"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -194,21 +179,22 @@ export function ContactModal({
         >
           <motion.div
             key="contact-dialog"
-            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="relative w-full max-w-2xl cosmos-surface text-white border border-white/15 shadow-2xl p-6 sm:p-10 max-h-[92vh] overflow-y-auto"
+            className="relative w-full max-w-2xl studio-dark-surface text-white border border-white/15 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-5 border-b border-white/12">
+            <div className="shrink-0 flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/12 bg-[#040711]/90">
               <div className="flex items-center gap-3">
-                <ContinuumMark className="w-6 h-6" strokeColor="#FFFFFF" accentColor="#2E6BFF" />
-                <span className="font-mono-tech text-[11px] text-white/70">
+                <ContinuumMark className="w-6 h-6" strokeColor="#FFFFFF" accentColor="#2563EB" />
+                <span className="font-mono-tech text-[11px] text-white/75">
                   START A PROJECT · QORVAYNOLOGY STUDIO
                 </span>
               </div>
               <button
+                type="button"
                 onClick={onClose}
                 aria-label="Close contact dialog"
                 className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-pointer"
@@ -217,214 +203,23 @@ export function ContactModal({
               </button>
             </div>
 
-            <div className="mt-6">
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <div className="flex-1 overflow-y-auto px-5 sm:px-8 pt-5 pb-2">
+              <h3
+                id="contact-modal-heading"
+                className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white"
+              >
                 Tell us what you&apos;re building.
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-white/65">
-                Every project starts with a free 15–30 minute discovery call and a written 3-tier proposal within 24 hours.
+              <p className="mt-1 mb-4 text-xs sm:text-sm text-white/65">
+                Start with a free 15–30 minute discovery call and a written 3-tier proposal within 24 hours.
               </p>
 
-              {/* Direct Booking & Instant Channels */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <a
-                  href="https://cal.com/qorvaynology"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 bg-[#2E6BFF]/15 border border-[#2E6BFF]/45 hover:bg-[#2E6BFF]/25 transition-colors text-xs"
-                >
-                  <span className="flex items-center gap-2 font-medium text-[#60A5FA]">
-                    <Calendar className="w-3.5 h-3.5" />
-                    Book on Cal.com
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#60A5FA]" />
-                </a>
-                <a
-                  href="mailto:qorvaynology@gmail.com"
-                  className="flex items-center justify-between p-3 bg-white/[0.04] border border-white/12 hover:border-white/30 transition-colors text-xs"
-                >
-                  <span className="flex items-center gap-2 text-white/85">
-                    <Mail className="w-3.5 h-3.5 text-white/55" />
-                    qorvaynology@gmail.com
-                  </span>
-                </a>
-                <a
-                  href="https://wa.me/8801410831205"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 bg-white/[0.04] border border-white/12 hover:border-white/30 transition-colors text-xs"
-                >
-                  <span className="flex items-center gap-2 text-white/85">
-                    <Phone className="w-3.5 h-3.5 text-white/55" />
-                    +880 1410-831205
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-white/45" />
-                </a>
-              </div>
-
-              {submitted ? (
-                <div className="mt-8 p-6 bg-emerald-500/10 border border-emerald-400/30 text-center">
-                  <div className="w-10 h-10 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center mx-auto mb-3">
-                    <Check className="w-5 h-5" />
-                  </div>
-                  <div className="font-display text-lg font-semibold text-white">
-                    Brief prepared in your email client
-                  </div>
-                  <p className="text-xs text-white/70 mt-1">
-                    You can also book your discovery slot directly at{" "}
-                    <a
-                      href="https://cal.com/qorvaynology"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#60A5FA] underline"
-                    >
-                      cal.com/qorvaynology
-                    </a>
-                    .
-                  </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-4 text-xs font-mono-tech text-white/60 hover:text-white underline cursor-pointer"
-                  >
-                    Edit brief
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="modal-name" className="block font-mono-tech text-[10px] text-white/55 mb-1.5">
-                        YOUR NAME *
-                      </label>
-                      <input
-                        id="modal-name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        maxLength={120}
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Ryan / Founder name"
-                        className="w-full bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#2E6BFF]"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="modal-email" className="block font-mono-tech text-[10px] text-white/55 mb-1.5">
-                        WORK EMAIL *
-                      </label>
-                      <input
-                        id="modal-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        maxLength={160}
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@company.com"
-                        className="w-full bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#2E6BFF]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="modal-service" className="block font-mono-tech text-[10px] text-white/55 mb-1.5">
-                        PACKAGE / SERVICE
-                      </label>
-                      <select
-                        id="modal-service"
-                        name="service"
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="w-full bg-[#0C1018] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#2E6BFF]"
-                      >
-                        <option value="Brand + Website Bundle ($1,200 – $3,500)">
-                          Brand + Website Bundle ($1,200 – $3,500)
-                        </option>
-                        <option value="Launch Website ($800 – $2,500)">
-                          Launch Website ($800 – $2,500)
-                        </option>
-                        <option value="Full-Stack Web App / MVP ($3,000 – $12,000+)">
-                          Full-Stack Web App / MVP ($3,000 – $12,000+)
-                        </option>
-                        <option value="Brand Identity System ($400 – $1,200)">
-                          Brand Identity System ($400 – $1,200)
-                        </option>
-                        <option value="UI/UX & Product Design ($500 – $2,500)">
-                          UI/UX & Product Design ($500 – $2,500)
-                        </option>
-                        <option value="E-Commerce Store ($1,000 – $4,000)">
-                          E-Commerce Store ($1,000 – $4,000)
-                        </option>
-                        <option value="AI Workflow Automation ($500 – $3,000)">
-                          AI Workflow Automation ($500 – $3,000)
-                        </option>
-                        <option value="Monthly Growth Retainer ($500 – $2,000/mo)">
-                          Monthly Growth Retainer ($500 – $2,000/mo)
-                        </option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="modal-budget" className="block font-mono-tech text-[10px] text-white/55 mb-1.5">
-                        BUDGET RANGE (USD OR BDT)
-                      </label>
-                      <select
-                        id="modal-budget"
-                        name="budget"
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className="w-full bg-[#0C1018] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#2E6BFF]"
-                      >
-                        <option value="$400 – $1,200 (৳25k – ৳60k)">
-                          $400 – $1,200 (৳25k – ৳60k)
-                        </option>
-                        <option value="$1,200 – $3,500 (৳60k – ৳1.8L)">
-                          $1,200 – $3,500 (৳60k – ৳1.8L)
-                        </option>
-                        <option value="$3,000 – $8,000 (৳2L – ৳5L)">
-                          $3,000 – $8,000 (৳2L – ৳5L)
-                        </option>
-                        <option value="$8,000 – $15,000+">
-                          $8,000 – $15,000+
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="modal-details" className="block font-mono-tech text-[10px] text-white/55 mb-1.5">
-                      PROJECT GOALS &amp; TIMELINE
-                    </label>
-                    <textarea
-                      id="modal-details"
-                      name="details"
-                      maxLength={2000}
-                      rows={3}
-                      value={details}
-                      onChange={(e) => setDetails(e.target.value)}
-                      placeholder="Share your product URL, what you want to launch or redesign, and your target timeline..."
-                      className="w-full bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-[#2E6BFF]"
-                    />
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-between gap-4">
-                    <span className="text-[11px] text-white/50">
-                      Response within 24h · Kushtia &amp; Dhaka, BD
-                    </span>
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-3 bg-white text-[#0B1020] px-6 py-2.5 rounded-full text-xs font-medium hover:bg-[#2E6BFF] hover:text-white transition-colors cursor-pointer"
-                    >
-                      <span>Send Project Brief</span>
-                      <span className="flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                      </span>
-                    </button>
-                  </div>
-                </form>
-              )}
+              <ProjectBriefForm
+                idPrefix="modal-brief"
+                initialSubject={initialSubject}
+                showDirectButtons
+                stickyFooter
+              />
             </div>
           </motion.div>
         </motion.div>

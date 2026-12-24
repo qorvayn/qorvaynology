@@ -1,54 +1,92 @@
 "use client";
 
 import React, { useState } from "react";
-import { ContinuumMark } from "./ContinuumMark";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
-const PROJECT_VIDEOS: Record<string, string | null> = {
-  orbyn: "/astra/proj-video-1.mp4",
-  "qorvayn-ecosystem": "/astra/proj-video-3.mp4",
-  "snowvayn-sunvayn": "/astra/proj-video-2.mp4",
-  "qorvaynology-continuum": null,
-  "aether-clinic-concept": null,
+interface MediaConfig {
+  video?: string;
+  poster?: string;
+  altVideo?: string;
+  altPoster?: string;
+  pill: string;
+  title: string;
+  caption: string;
+  liveUrl?: string;
+  liveLabel?: string;
+}
+
+const MEDIA_MAP: Record<string, MediaConfig> = {
+  orbyn: {
+    video: "/media/orbyn-demo.mp4",
+    poster: "/media/orbyn-poster.jpg",
+    pill: "ORBYN · LIVE BETA",
+    title: "Orbyn",
+    caption: "24h timezone dial, two skies & realtime couples app (Next.js 15)",
+  },
+  "qorvayn-ecosystem": {
+    video: "/media/qorvayn-demo.mp4",
+    poster: "/media/qorvayn-poster.jpg",
+    pill: "QORVAYN · ECOSYSTEM",
+    title: "QORVAYN",
+    caption: "5-product venture grid: RYNEKA, eSkypixx, GoalWear, Orbyn, SnowVayn",
+    liveUrl: "https://www.qorvayn.tech",
+    liveLabel: "qorvayn.tech",
+  },
+  "snowvayn-sunvayn": {
+    video: "/media/snowvayn-winter.mp4",
+    poster: "/media/snowvayn-winter-poster.jpg",
+    altVideo: "/media/snowvayn-pdp.mp4",
+    altPoster: "/media/snowvayn-pdp-poster.jpg",
+    pill: "SNOWVAYN / SUNVAYN · IN PROGRESS",
+    title: "SnowVayn / SunVayn",
+    caption: "Dark winter storefront & light ice-white product showcase",
+  },
+  "qorvaynology-continuum": {
+    pill: "CONTINUUM · BRAND SYSTEM",
+    title: "Continuum Identity",
+    caption: "Unbroken q -> y monogram & 27-file studio identity pack",
+    liveUrl: "https://www.qorvaynology.com",
+    liveLabel: "qorvaynology.com",
+  },
+  "aether-clinic-concept": {
+    pill: "CONCEPT · HEALTHCARE UX",
+    title: "Aether Diagnostics (Concept)",
+    caption: "3-step specialist discovery & mobile booking flow",
+  },
 };
 
 export function ProjectArtwork({
   projectId,
   variant = "hero",
+  inDrawer = false,
 }: {
   projectId: string;
   variant?: "hero" | "detailA" | "detailB";
+  inDrawer?: boolean;
 }) {
-  const [season, setSeason] = useState<"winter" | "summer">("winter");
-  const videoSrc =
-    projectId in PROJECT_VIDEOS ? PROJECT_VIDEOS[projectId] : "/astra/proj-video-1.mp4";
+  const [viewMode, setViewMode] = useState<"winter" | "light">("winter");
+  const config = MEDIA_MAP[projectId] || MEDIA_MAP.orbyn;
 
   if (variant === "detailA") {
     return (
-      <div className="relative w-full h-full min-h-[250px] bg-[#070B16] text-white p-6 flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#0B1020]/15">
-        {videoSrc && (
-          <video
-            src={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-35"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#0B1020]/70 to-[#0B1020]/40" />
+      <div className="relative w-full h-full min-h-[210px] bg-[#070B16] text-white p-6 flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#0B1020]/15">
+        <div className="studio-grid-bg absolute inset-0 opacity-60" />
         <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-white/70">
           <span>SYSTEM ARCHITECTURE</span>
           <span className="text-[#60A5FA]">PRODUCTION SPEC</span>
         </div>
         <div className="relative z-10 my-auto py-4">
           <p className="text-xs uppercase tracking-widest text-white/55 mb-1.5">
-            Core Engineering Layer
+            Engineering Stack
           </p>
           <p className="font-display text-lg md:text-xl font-semibold text-white leading-snug">
-            Next.js 15 App Router + React 19 + Strict TypeScript
+            {projectId === "orbyn"
+              ? "Orbyn: Next.js 15 App Router, React 19 & Supabase Realtime"
+              : "Studio Standard: Next.js 16 App Router, React 19 & TypeScript"}
           </p>
           <p className="text-xs text-white/75 mt-2 leading-relaxed">
-            Built with zero bloated page-builders, sub-second route transitions, and full source-code ownership upon delivery.
+            Built cleanly without page builders, with fast route transitions and full source-code ownership at handover.
           </p>
         </div>
         <div className="relative z-10 flex items-center justify-between text-[10px] font-mono-tech text-white/50 border-t border-white/15 pt-3">
@@ -61,23 +99,22 @@ export function ProjectArtwork({
 
   if (variant === "detailB") {
     return (
-      <div className="relative w-full h-full min-h-[250px] bg-[#0B1020] text-white p-6 flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#0B1020]/15">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(46,107,255,0.28),transparent_65%)]" />
+      <div className="relative w-full h-full min-h-[210px] bg-[#0B1020] text-white p-6 flex flex-col justify-between overflow-hidden rounded-[8px] border border-[#0B1020]/15">
         <div className="relative z-10 flex items-center justify-between text-[11px] font-mono-tech text-white/70">
           <span>DESIGN &amp; HANDOVER</span>
           <span className="text-[#60A5FA]">30-DAY SUPPORT</span>
         </div>
         <div className="relative z-10 my-auto py-4 grid grid-cols-2 gap-3">
           <div className="p-3.5 bg-white/[0.06] border border-white/15 rounded-[6px]">
-            <div className="text-[10px] font-mono-tech text-[#60A5FA]">FIGMA TOKENS</div>
+            <div className="text-[10px] font-mono-tech text-[#60A5FA]">DESIGN TOKENS</div>
             <div className="text-xs font-medium text-white mt-1">
-              Dark Navy &amp; Crisp White Surface Polarity
+              Deep Navy &amp; Crisp White Surface Polarity
             </div>
           </div>
           <div className="p-3.5 bg-white/[0.06] border border-white/15 rounded-[6px]">
             <div className="text-[10px] font-mono-tech text-[#60A5FA]">LAUNCH SLA</div>
             <div className="text-xs font-medium text-white mt-1">
-              Full Checklist + 30 Days Included Care
+              Pre-Launch Checklist + 30 Days Included Care
             </div>
           </div>
         </div>
@@ -89,148 +126,168 @@ export function ProjectArtwork({
     );
   }
 
-  // Main Hero Video Showcase Card matching Astra's 1091x622 rounded-[8px] Video Container
+  const isDualSnowVayn = projectId === "snowvayn-sunvayn" && Boolean(config.altVideo);
+  const activeVideoSrc =
+    isDualSnowVayn && viewMode === "light" ? config.altVideo : config.video;
+  const activePosterSrc =
+    isDualSnowVayn && viewMode === "light" ? config.altPoster : config.poster;
+
   return (
-    <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[622px] rounded-[8px] overflow-hidden bg-[#050811] text-white select-none group border border-white/10">
-      {/* Real Looping Showcase Video OR Bespoke Navy Architectural Backdrop */}
-      {videoSrc ? (
-        <video
-          src={videoSrc}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-700"
-        />
-      ) : (
-        <div className="absolute inset-0 bg-[#060B18] flex items-center justify-center">
+    <div className="w-full space-y-2.5">
+      {/* Clean segmented control bar ABOVE the video frame for SnowVayn / SunVayn */}
+      {isDualSnowVayn && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 border ${
+            inDrawer
+              ? "bg-[#0B1020] border-black/15 text-white"
+              : "bg-[#040711] border-white/12 text-white"
+          }`}
+        >
+          <span className="font-mono-tech text-[10px] text-white/65">
+            STOREFRONT VIEW MODE
+          </span>
           <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(46,107,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(46,107,255,0.22) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
+            role="group"
+            aria-label="SnowVayn storefront view switcher"
+            className="inline-flex border border-white/15 bg-[#081024] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("winter")}
+              aria-pressed={viewMode === "winter"}
+              className={`px-2.5 py-1 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
+                viewMode === "winter"
+                  ? "bg-[#2563EB] text-white font-semibold"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              Winter Dark
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("light")}
+              aria-pressed={viewMode === "light"}
+              className={`px-2.5 py-1 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
+                viewMode === "light"
+                  ? "bg-white text-[#0A1633] font-semibold"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              Light Product View
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Media Frame */}
+      <div
+        className={`relative w-full ${
+          inDrawer
+            ? "aspect-[16/10] sm:aspect-video"
+            : "h-[240px] sm:h-[420px] lg:h-[520px]"
+        } rounded-[8px] overflow-hidden bg-[#040711] text-white select-none group border border-white/10`}
+      >
+        {activeVideoSrc ? (
+          <video
+            key={activeVideoSrc}
+            src={activeVideoSrc}
+            poster={activePosterSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute w-80 h-80 rounded-full bg-[#2E6BFF]/18 blur-3xl" />
-          {projectId === "qorvaynology-continuum" ? (
-            <div className="relative z-10 flex items-center gap-6 px-6">
-              <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-[#0B1020] border border-white/20 flex items-center justify-center p-6 shadow-2xl">
-                <ContinuumMark className="w-full h-full" strokeColor="#FFFFFF" accentColor="#2E6BFF" />
+        ) : projectId === "qorvaynology-continuum" ? (
+          <div className="w-full h-full studio-dark-surface studio-grid-bg flex items-center justify-center p-6">
+            <div className="flex items-center gap-5 sm:gap-7">
+              <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-[#0B1020] border border-white/15 flex items-center justify-center p-4 shadow-xl shrink-0">
+                <Image
+                  src="/brand/qorvaynology-mark-dark-bg.svg"
+                  alt="Qorvaynology Continuum monogram"
+                  width={80}
+                  height={80}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="text-left">
                 <div className="font-mono-tech text-[10px] text-[#60A5FA]">
-                  CONCEPT 02 / UNBROKEN LINE (q → y)
+                  CONCEPT 02 · UNBROKEN LINE (q → y)
                 </div>
-                <div className="font-display text-3xl sm:text-5xl font-semibold tracking-tight mt-1">
+                <div className="font-display text-2xl sm:text-5xl font-semibold tracking-tight mt-1">
                   qorvaynolog<span className="text-[#60A5FA]">y</span>
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl px-5 sm:px-6 w-full">
+          </div>
+        ) : (
+          <div className="w-full h-full studio-dark-surface studio-grid-bg flex items-center justify-center p-5 sm:p-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl w-full">
               {[
                 { s: "01", t: "Department", d: "Specialty Finder" },
                 { s: "02", t: "Live Schedule", d: "Instant Slots" },
                 { s: "03", t: "WhatsApp / SMS", d: "Zero Call Queue" },
               ].map((card) => (
-                <div key={card.s} className="p-3 sm:p-4 bg-[#0B1020]/90 border border-white/15 rounded-lg flex sm:block items-center justify-between gap-3">
-                  <div className="font-mono-tech text-[10px] text-[#60A5FA]">STEP {card.s}</div>
-                  <div className="font-display text-xs sm:text-base font-semibold sm:mt-1">{card.t}</div>
-                  <div className="text-[11px] text-white/60 sm:mt-0.5">{card.d}</div>
+                <div
+                  key={card.s}
+                  className="p-3 sm:p-4 bg-[#0B1020]/95 border border-white/15 rounded-lg flex sm:block items-center justify-between gap-3"
+                >
+                  <div className="font-mono-tech text-[10px] text-[#60A5FA]">
+                    STEP {card.s}
+                  </div>
+                  <div className="font-display text-xs sm:text-base font-semibold sm:mt-1">
+                    {card.t}
+                  </div>
+                  <div className="text-[11px] text-white/60 sm:mt-0.5">
+                    {card.d}
+                  </div>
                 </div>
               ))}
             </div>
-          )}
-        </div>
-      )}
-
-      {/* Navy Blue + Cosmic Black Cinema Gradient Overlay */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          projectId === "snowvayn-sunvayn" && season === "summer"
-            ? "bg-gradient-to-t from-[#070B16]/90 via-[#1E3A8A]/35 to-[#070B16]/40"
-            : "bg-gradient-to-t from-[#03050C]/90 via-[#0B1020]/45 to-[#03050C]/35"
-        }`}
-      />
-
-      {/* Top Glassmorphic Telemetry Bar */}
-      <div className="relative z-10 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#050811]/70 backdrop-blur-md border border-white/15 text-[11px] font-mono-tech text-white/90">
-          <span className="w-2 h-2 rounded-full bg-[#2E6BFF]" />
-          <span>
-            {projectId === "orbyn" && "ORBYN · LIVE BETA WEB APP"}
-            {projectId === "qorvayn-ecosystem" && "QORVAYN · PARENT ECOSYSTEM"}
-            {projectId === "snowvayn-sunvayn" &&
-              (season === "winter"
-                ? "SNOWVAYN · WINTER ARCHIVE"
-                : "SUNVAYN · SUMMER SOLAR")}
-            {projectId === "qorvaynology-continuum" &&
-              "CONTINUUM · BRAND IDENTITY SYSTEM"}
-            {projectId === "aether-clinic-concept" &&
-              "AETHER DIAGNOSTICS · CONCEPT"}
-          </span>
-        </div>
-
-        {projectId === "snowvayn-sunvayn" ? (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSeason(season === "winter" ? "summer" : "winter");
-            }}
-            className="px-3.5 py-1.5 rounded-full bg-[#2E6BFF] text-white text-[11px] font-mono-tech font-medium hover:bg-white hover:text-[#070B16] transition-colors cursor-pointer"
-          >
-            TOGGLE SEASON: {season === "winter" ? "WINTER → SUMMER" : "SUMMER → WINTER"}
-          </button>
-        ) : (
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#050811]/60 backdrop-blur-md border border-white/15 text-[11px] font-mono-tech text-white/75">
-            <ContinuumMark className="w-4 h-4" strokeColor="#FFFFFF" accentColor="#2E6BFF" />
-            <span>QORVAYNOLOGY® CASE STUDY</span>
           </div>
         )}
-      </div>
 
-      {/* Center Interactive Cursor Pill on Video Cards */}
-      {videoSrc && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#050811]/75 backdrop-blur-md border border-white/25 text-xs font-medium text-white opacity-90 group-hover:scale-110 group-hover:border-[#2E6BFF] transition-all duration-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/50" />
-            <span className="w-2 h-2 rounded-full bg-[#2E6BFF]" />
-            <span className="ml-1">View Case Study</span>
-          </div>
-        </div>
-      )}
+        {/* Outside drawer only: 1 subtle top-left tag + clean bottom bar */}
+        {!inDrawer && (
+          <>
+            <div className="pointer-events-none absolute top-3 left-3 sm:top-5 sm:left-5 z-10">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#040711]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono-tech text-white/90">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
+                <span>{config.pill}</span>
+              </span>
+            </div>
 
-      {/* Bottom Centered Project Title Overlay (Matches "Sonora Sport" / "Zima Beauty" at bottom center of Astra project cards) */}
-      <div className="absolute bottom-0 left-0 right-0 z-10 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="hidden sm:block text-xs text-white/65 max-w-xs">
-          {projectId === "orbyn" &&
-            "Next.js 15, React 19, TypeScript & Supabase Realtime"}
-          {projectId === "qorvayn-ecosystem" &&
-            "Founded 10 March 2026 · Multi-Product Architecture"}
-          {projectId === "snowvayn-sunvayn" &&
-            "Automatic Winter / Summer Storefront Theme Engine"}
-          {projectId === "qorvaynology-continuum" &&
-            "27-File Production Identity & Monogram System"}
-          {projectId === "aether-clinic-concept" &&
-            "3-Step Patient Booking Flow (Labeled Concept)"}
-        </div>
-
-        <div className="sm:mx-auto text-center">
-          <div className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.04em] text-white drop-shadow-md">
-            {projectId === "orbyn" && "Orbyn"}
-            {projectId === "qorvayn-ecosystem" && "QORVAYN®"}
-            {projectId === "snowvayn-sunvayn" &&
-              (season === "winter" ? "SnowVayn" : "SunVayn")}
-            {projectId === "qorvaynology-continuum" && "Continuum"}
-            {projectId === "aether-clinic-concept" && "Aether Clinic"}
-          </div>
-        </div>
-
-        <div className="hidden sm:block text-right font-mono-tech text-[11px] text-white/65">
-          CLICK TO OPEN DRAWER →
-        </div>
+            <div className="absolute bottom-0 left-0 right-0 z-10 px-4 py-3 sm:px-6 sm:py-4 bg-gradient-to-t from-[#040711]/95 via-[#040711]/80 to-transparent flex items-end justify-between gap-4">
+              <div className="min-w-0">
+                <div className="font-display text-base sm:text-xl font-semibold tracking-[-0.025em] text-white truncate">
+                  {config.title}
+                </div>
+                <div className="hidden sm:block text-xs text-white/70 truncate">
+                  {config.caption}
+                </div>
+              </div>
+              <div className="shrink-0 flex items-center gap-3">
+                {config.liveUrl && config.liveLabel && (
+                  <a
+                    href={config.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="hidden md:inline-flex items-center gap-1 font-mono-tech text-[10px] text-[#93C5FD] hover:text-white underline underline-offset-4"
+                  >
+                    <span>{config.liveLabel}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                <span className="font-mono-tech text-[10px] sm:text-[11px] text-white/90 group-hover:text-[#60A5FA] transition-colors whitespace-nowrap">
+                  View case study →
+                </span>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

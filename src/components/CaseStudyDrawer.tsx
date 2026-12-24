@@ -30,10 +30,13 @@ export function CaseStudyDrawer({
       {project && (
         <motion.div
           key="case-study-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} case study`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
           onClick={onClose}
         >
@@ -66,6 +69,7 @@ export function CaseStudyDrawer({
                         key={m.id}
                         initials={m.initials}
                         name={m.name}
+                        photo={m.photo}
                         tone={m.tone}
                         size="xs"
                       />
@@ -117,7 +121,7 @@ export function CaseStudyDrawer({
               transition={{ delay: 0.16, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="w-full overflow-hidden border border-black/12"
             >
-              <ProjectArtwork projectId={project.id} variant="hero" />
+              <ProjectArtwork projectId={project.id} variant="hero" inDrawer />
             </motion.div>
 
             {/* About + 1px Architectural Hairline Spec Table */}
@@ -165,7 +169,7 @@ export function CaseStudyDrawer({
                   <button
                     onClick={() => {
                       onClose();
-                      onOpenContact(`Project Inquiry — Inspired by ${project.title}`);
+                      onOpenContact(`Project Inquiry: Inspired by ${project.title}`);
                     }}
                     className="inline-flex items-center gap-3 bg-[#0B1020] text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-[#1E293B] transition-colors cursor-pointer"
                   >
@@ -183,7 +187,11 @@ export function CaseStudyDrawer({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-black/20 text-xs font-medium text-[#0B1020] hover:border-black transition-colors"
                     >
-                      <span>Book Live Walkthrough</span>
+                      <span>
+                        {project.liveUrl.includes("cal.com")
+                          ? "Book Live Walkthrough"
+                          : "Visit Live Site"}
+                      </span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
