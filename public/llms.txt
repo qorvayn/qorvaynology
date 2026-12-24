@@ -15,6 +15,13 @@ Core five-person team: Ryan Zannah (Founder & CEO), Siyami Muntaha Saba (Co-Foun
 - [XML Sitemap](https://www.qorvaynology.com/sitemap.xml): Complete list of canonical indexable Qorvaynology URLs.
 - [Robots & Content-Signal Policy](https://www.qorvaynology.com/robots.txt): Crawl rules and Content-Signal declarations for search engines and AI assistants.
 
+## Dedicated Service Pages
+
+- [Next.js & Supabase Web App Studio](https://www.qorvaynology.com/services/nextjs-web-apps): Full-stack Next.js 16, React 19, TypeScript, and Supabase MVP and SaaS development ($3,000–$12,000+ / ৳2,00,000+).
+- [Custom Next.js E-Commerce Development](https://www.qorvaynology.com/services/ecommerce-development): Custom storefronts with bKash, SSLCommerz, and Stripe checkout ($1,000–$4,000 / ৳40,000–৳1,20,000).
+- [Brand Identity Design Studio](https://www.qorvaynology.com/services/brand-identity): Custom logo systems, dark/light polarity, typography rules, and brand guidelines ($400–$1,200 / ৳25,000–৳60,000).
+- [Figma UI/UX Product Design Studio](https://www.qorvaynology.com/services/ui-ux-design): Tokenized Figma component libraries, user flows, and developer-ready prototypes ($500–$2,500 / ৳30,000–৳1,20,000).
+
 ## Project Case Studies
 
 - [Orbyn Case Study](https://www.qorvaynology.com/projects/orbyn): Private shared web app for long-distance couples built on Next.js 15, React 19, and Supabase Realtime (Live Beta).
@@ -23,8 +30,10 @@ Core five-person team: Ryan Zannah (Founder & CEO), Siyami Muntaha Saba (Co-Foun
 - [Continuum Identity Case Study](https://www.qorvaynology.com/projects/qorvaynology-continuum): Qorvaynology's unbroken q-to-y monogram, surface polarity system, and 27-file logo pack.
 - [Aether Diagnostics (Concept) Case Study](https://www.qorvaynology.com/projects/aether-clinic-concept): Self-initiated concept redesign streamlining a Dhaka clinic's patient booking flow into 3 steps.
 
-## Studio Notes
+## Studio Notes & Guides
 
+- [Custom Next.js E-Commerce Cost in Bangladesh (2026)](https://www.qorvaynology.com/insights/custom-nextjs-ecommerce-cost-bangladesh-2026): Transparent ৳40,000–৳1,20,000 ($1,000–$4,000) breakdown of custom Next.js storefronts, bKash/Stripe checkout, and milestones.
+- [Why We Built SnowVayn Without Shopify or WordPress](https://www.qorvaynology.com/insights/why-we-built-snowvayn-without-shopify): Architectural look at building snowvayn.shop on Next.js 16 with tokenized dual-season switching.
 - [Inside Orbyn's Stack](https://www.qorvaynology.com/insights/inside-orbyn-realtime-stack): Engineering breakdown of Next.js 15, React 19, Supabase Realtime, RLS, and browser-side Photobooth segmentation.
 - [The Continuum Monogram](https://www.qorvaynology.com/insights/continuum-identity-system): Designing an identity system with Deep Navy and Crisp White polarity that holds up at 16px favicon scale and print.
 - [Why We Launched Qorvaynology](https://www.qorvaynology.com/insights/qorvayn-way-of-building): How QORVAYN brought its in-house five-person product method to client brands, websites, and web apps.

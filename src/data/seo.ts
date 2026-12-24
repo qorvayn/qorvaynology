@@ -9,6 +9,7 @@ import {
   TEAM_MEMBERS,
   VERIFIED_SOCIALS,
 } from "@/data/studioData";
+import type { ServiceLandingPage } from "@/data/servicePages";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.qorvaynology.com"
@@ -296,6 +297,67 @@ export function buildInsightJsonLd(article: InsightArticle) {
               worksFor: { "@id": `${SITE_URL}/#organization` },
             },
         publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+}
+
+export function buildServiceLandingJsonLd(service: ServiceLandingPage) {
+  const canonical = toCanonicalUrl(`/services/${service.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${SITE_URL}/#services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.seoTitle,
+            item: canonical,
+          },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: service.h1,
+        description: service.seoDescription,
+        url: canonical,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["BD", "US", "GB", "CA", "AU", "AE", "SG", "Worldwide"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${service.seoTitle} Packages`,
+          itemListElement: service.tiers.map((tier, idx) => ({
+            "@type": "Offer",
+            position: idx + 1,
+            name: `${tier.name} — ${tier.subtitle}`,
+            price: tier.usdAmount,
+            priceCurrency: "USD",
+            url: canonical,
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        mainEntity: service.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };

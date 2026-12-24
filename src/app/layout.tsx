@@ -149,6 +149,7 @@ export default function RootLayout({
       {
         where: {
           or: [
+            { href_matches: "/services/*" },
             { href_matches: "/projects/*" },
             { href_matches: "/insights/*" },
           ],

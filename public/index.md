@@ -15,10 +15,10 @@
 
 ## Capabilities & Transparent Pricing
 
-1. **Brand Identity** — `$400 – $1,200` / `৳25,000 – ৳60,000` (1–2 weeks): Primary mark, wordmark, dark/light colour polarity, typography rules, brand book PDF, social launch kit.
-2. **UI/UX & Product Design** — `$500 – $2,500` / `৳30,000 – ৳1,20,000` (1–3 weeks): User flows, tokenized Figma design system, desktop/mobile prototypes, developer specs.
-3. **Launch Websites & E-Commerce** — Launch Websites `$800 – $2,500` (`৳35,000 – ৳1,00,000`), E-Commerce `$1,000 – $4,000` (`৳40,000 – ৳1,20,000`) (2–4 weeks): Custom Next.js 16, React 19, Tailwind CSS, local (bKash/SSLCommerz) or Stripe payments, technical SEO, 30-day support.
-4. **Full-Stack Web Apps & MVPs** — `$3,000 – $12,000+` / `৳2,00,000+` (4–10 weeks): Discovery, PostgreSQL & Supabase Auth/RLS, Next.js 16 App Router + TypeScript, Vercel production deployment.
+1. **[Brand Identity](https://www.qorvaynology.com/services/brand-identity)** — `$400 – $1,200` / `৳25,000 – ৳60,000` (1–2 weeks): Primary mark, wordmark, dark/light colour polarity, typography rules, brand book PDF, social launch kit.
+2. **[UI/UX & Product Design](https://www.qorvaynology.com/services/ui-ux-design)** — `$500 – $2,500` / `৳30,000 – ৳1,20,000` (1–3 weeks): User flows, tokenized Figma design system, desktop/mobile prototypes, developer specs.
+3. **[Launch Websites & E-Commerce](https://www.qorvaynology.com/services/ecommerce-development)** — Launch Websites `$800 – $2,500` (`৳35,000 – ৳1,00,000`), E-Commerce `$1,000 – $4,000` (`৳40,000 – ৳1,20,000`) (2–4 weeks): Custom Next.js 16, React 19, Tailwind CSS, local (bKash/SSLCommerz) or Stripe payments, technical SEO, 30-day support.
+4. **[Full-Stack Web Apps & MVPs](https://www.qorvaynology.com/services/nextjs-web-apps)** — `$3,000 – $12,000+` / `৳2,00,000+` (4–10 weeks): Discovery, PostgreSQL & Supabase Auth/RLS, Next.js 16 App Router + TypeScript, Vercel production deployment.
 5. **AI Workflow Automation** — `$500 – $3,000` / `৳30,000 – ৳1,50,000` (1–3 weeks): Custom domain AI assistants, lead triage, document workflows, cost-controlled model routing.
 6. **Care Plan & Growth Retainer** — Care Plan `$100/month` (`৳3,000/month`) for hosting help, updates, fixes & uptime checks; Growth Retainer `$500 – $2,000/month` (`৳20,000 – ৳60,000/month`).
 
@@ -46,6 +46,8 @@
 
 ## Studio Notes
 
+- [How Much Does a Custom Next.js E-Commerce Website Cost in Bangladesh (2026)?](https://www.qorvaynology.com/insights/custom-nextjs-ecommerce-cost-bangladesh-2026) — 22 Dec 2026 by Rahat Ehsan Sufi
+- [Why We Built SnowVayn on Next.js 16 Instead of Shopify or WordPress](https://www.qorvaynology.com/insights/why-we-built-snowvayn-without-shopify) — 15 Dec 2026 by Tam Zayn
 - [Inside Orbyn's Stack: Next.js 15, React 19, Supabase Realtime & On-Device Vision](https://www.qorvaynology.com/insights/inside-orbyn-realtime-stack) — 04 Dec 2026 by Shoyetur Rahman Sayel
 - [The Continuum Monogram: Designing an Identity That Works at 16px and Print](https://www.qorvaynology.com/insights/continuum-identity-system) — 25 Nov 2026 by Siyami Muntaha Saba
 - [Why We Launched Qorvaynology: Bringing the QORVAYN Product Method to Clients](https://www.qorvaynology.com/insights/qorvayn-way-of-building) — 18 Nov 2026 by Ryan Zannah

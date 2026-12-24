@@ -17,6 +17,10 @@ export function generateStaticParams() {
 }
 
 const INSIGHT_SEO_TITLES: Record<string, string> = {
+  "custom-nextjs-ecommerce-cost-bangladesh-2026":
+    "Next.js E-Commerce Cost in Bangladesh 2026",
+  "why-we-built-snowvayn-without-shopify":
+    "Why We Built SnowVayn Without Shopify",
   "inside-orbyn-realtime-stack": "Inside Orbyn's Next.js 15 & Supabase Stack",
   "continuum-identity-system": "The Continuum Monogram & Identity System",
   "qorvayn-way-of-building": "Why We Launched Qorvaynology Studio",

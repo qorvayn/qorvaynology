@@ -946,23 +946,70 @@ export default function QorvaynologyHomePage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openContactWith(
-                        `Capability Inquiry: ${activeService.title} (${
-                          currency === "USD"
-                            ? activeService.usdRange
-                            : activeService.bdtRange
-                        })`
-                      )
-                    }
-                    className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10.5px] tracking-[0.14em] flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <span>SCOPE THIS CAPABILITY</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  <div className="space-y-2">
+                    {({
+                      "brand-identity": "/services/brand-identity",
+                      "ui-ux-design": "/services/ui-ux-design",
+                      "websites-ecommerce": "/services/ecommerce-development",
+                      "fullstack-webapps": "/services/nextjs-web-apps",
+                    } as Record<string, string>)[activeService.id] && (
+                      <Link
+                        href={
+                          (
+                            {
+                              "brand-identity": "/services/brand-identity",
+                              "ui-ux-design": "/services/ui-ux-design",
+                              "websites-ecommerce":
+                                "/services/ecommerce-development",
+                              "fullstack-webapps": "/services/nextjs-web-apps",
+                            } as Record<string, string>
+                          )[activeService.id]
+                        }
+                        className="w-full min-h-[42px] py-2.5 px-4 border border-white/25 hover:border-white text-white font-mono-tech text-[10.5px] tracking-[0.14em] flex items-center justify-between transition-colors"
+                      >
+                        <span>VIEW FULL SERVICE PAGE</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openContactWith(
+                          `Capability Inquiry: ${activeService.title} (${
+                            currency === "USD"
+                              ? activeService.usdRange
+                              : activeService.bdtRange
+                          })`
+                        )
+                      }
+                      className="w-full min-h-[42px] py-2.5 px-4 bg-[#2563EB] hover:bg-white text-white hover:text-[#0A1633] font-mono-tech text-[10.5px] tracking-[0.14em] flex items-center justify-between transition-colors cursor-pointer"
+                    >
+                      <span>SCOPE THIS CAPABILITY</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
+              </div>
+
+              {/* Dedicated Crawlable Service Landing Links */}
+              <div className="mt-5 pt-4 border-t border-white/12 flex flex-wrap items-center gap-2 text-[10.5px] font-mono-tech">
+                <span className="text-white/50 mr-1">SERVICE PAGES:</span>
+                {[
+                  { label: "Next.js Web Apps", href: "/services/nextjs-web-apps" },
+                  { label: "E-Commerce Stores", href: "/services/ecommerce-development" },
+                  { label: "Brand Identity", href: "/services/brand-identity" },
+                  { label: "Figma UI/UX", href: "/services/ui-ux-design" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] border border-white/15 text-white/80 hover:border-[#60A5FA] hover:text-white transition-colors"
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

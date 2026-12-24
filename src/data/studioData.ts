@@ -782,6 +782,56 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const INSIGHTS_LIST: InsightArticle[] = [
   {
+    id: "custom-nextjs-ecommerce-cost-bangladesh-2026",
+    day: "22",
+    month: "Dec",
+    year: "2026",
+    readTime: "4 min read",
+    category: "Pricing Guide",
+    title: "How Much Does a Custom Next.js E-Commerce Website Cost in Bangladesh (2026)?",
+    excerpt:
+      "A transparent breakdown of custom Next.js 16 storefront pricing (৳40,000–৳1,20,000 / $1,000–$4,000), bKash & Stripe checkout, and milestone terms.",
+    image: "/media/snowvayn-pdp-poster.jpg",
+    imageKind: "photo",
+    author: "Rahat Ehsan Sufi",
+    authorRole: "Operations & Business",
+    body: [
+      "Founders in Bangladesh often hear wildly different quotes for an online store, from ৳15,000 resold WordPress themes to ৳5,00,000+ custom enterprise proposals. Understanding what drives cost helps you avoid slow templates that break under ad traffic.",
+      "At Qorvaynology, our custom Next.js 16 e-commerce builds fall into three clear tiers: Basic Boutique Storefronts up to 25 products ($1,000 / ৳40,000), Standard Full-Catalog Stores with inventory, coupons, and courier sync ($2,200 / ৳75,000), and Premium Headless Flagships ($4,000 / ৳1,20,000) with custom accounts and multi-currency support.",
+      "Every storefront ships with mobile-first Figma UI, local bKash/SSLCommerz or international Stripe payments, technical SEO and schema markup, and 30 days of included post-launch support. Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery; projects $3,000+ use 40% / 30% / 30% milestones.",
+    ],
+    keyTakeaways: [
+      "Custom Next.js 16 storefronts in Bangladesh typically range from ৳40,000 ($1,000) to ৳1,20,000 ($4,000).",
+      "Eliminating paid theme subscriptions and heavy WooCommerce plugins keeps mobile checkout fast.",
+      "Lock deliverables, payment gateways (bKash/SSLCommerz/Stripe), and 30-day support in writing before kickoff.",
+    ],
+  },
+  {
+    id: "why-we-built-snowvayn-without-shopify",
+    day: "15",
+    month: "Dec",
+    year: "2026",
+    readTime: "4 min read",
+    category: "Architecture",
+    title: "Why We Built SnowVayn on Next.js 16 Instead of Shopify or WordPress",
+    excerpt:
+      "How our QORVAYN product team engineered snowvayn.shop with tokenized dark-winter and light seasonal switching, hover back-views, and zero plugin bloat.",
+    image: "/media/snowvayn-winter-poster.jpg",
+    imageKind: "photo",
+    author: "Tam Zayn",
+    authorRole: "Head of Technology & Product",
+    body: [
+      "When designing SnowVayn and SunVayn—our dual-season apparel brand—we needed one storefront capable of shifting cleanly between a dark alpine winter mood and a crisp ice-white summer product showcase without rebuilding templates twice a year.",
+      "Off-the-shelf Shopify themes and WordPress page builders forced rigid product grids, monthly app fees for basic variant UX, and sluggish mobile script bundles. By engineering snowvayn.shop directly on Next.js 16, React 19, TypeScript, and dynamic CSS design tokens, we kept full control over every millisecond and visual detail.",
+      "Custom architecture also let us build instant hover back-views, unretouched fabric photography blocks, verified buyer trust modules, and streamlined local/international checkout tailored directly to how our customers shop on mobile.",
+    ],
+    keyTakeaways: [
+      "Tokenized CSS architecture enables seasonal SnowVayn / SunVayn switching without rebuilding the store.",
+      "Custom Next.js 16 code avoids recurring monthly theme/plugin fees and third-party script bloat.",
+      "Full code ownership makes product detail pages faster and easier to iterate as collections grow.",
+    ],
+  },
+  {
     id: "inside-orbyn-realtime-stack",
     day: "04",
     month: "Dec",
