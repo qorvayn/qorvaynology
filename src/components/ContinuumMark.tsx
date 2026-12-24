@@ -63,6 +63,7 @@ export function TeamAvatar({
   tone = "from-[#2563EB]/40 via-[#0B1020] to-[#040711]",
   size = "md",
   active = false,
+  priority = false,
 }: {
   initials: string;
   name: string;
@@ -71,6 +72,7 @@ export function TeamAvatar({
   tone?: string;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   active?: boolean;
+  priority?: boolean;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -79,11 +81,11 @@ export function TeamAvatar({
   }, [photo]);
 
   const sizeConfig = {
-    xs: { cls: "w-7 h-7 text-[10px]", sizes: "28px" },
-    sm: { cls: "w-10 h-10 text-xs", sizes: "40px" },
-    md: { cls: "w-12 h-12 text-sm", sizes: "48px" },
-    lg: { cls: "w-20 h-20 text-xl", sizes: "80px" },
-    xl: { cls: "w-32 h-32 md:w-40 md:h-40 text-3xl", sizes: "160px" },
+    xs: { cls: "w-7 h-7 text-[10px]", px: 28, sizes: "28px" },
+    sm: { cls: "w-10 h-10 text-xs", px: 40, sizes: "40px" },
+    md: { cls: "w-12 h-12 text-sm", px: 48, sizes: "48px" },
+    lg: { cls: "w-20 h-20 text-xl", px: 80, sizes: "80px" },
+    xl: { cls: "w-32 h-32 md:w-40 md:h-40 text-3xl", px: 160, sizes: "160px" },
   }[size];
 
   const showPhoto = Boolean(photo) && !imgFailed;
@@ -108,10 +110,12 @@ export function TeamAvatar({
         <Image
           src={photo}
           alt={alt || `${name}, Qorvaynology`}
-          fill
+          width={sizeConfig.px}
+          height={sizeConfig.px}
           sizes={sizeConfig.sizes}
+          priority={priority}
           onError={() => setImgFailed(true)}
-          className="object-cover object-top z-20"
+          className="absolute inset-0 w-full h-full object-cover object-top z-20"
         />
       )}
     </div>

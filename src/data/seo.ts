@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import {
   FAQ_ITEMS,
+  INSIGHTS_LIST,
   PRICING_PACKAGES,
   SERVICES_LIST,
+  TEAM_MEMBERS,
   VERIFIED_SOCIALS,
 } from "@/data/studioData";
 
@@ -131,6 +133,27 @@ export function buildPageMetadata(routeKey: keyof typeof PAGE_SEO): Metadata {
   };
 }
 
+const MONTH_MAP: Record<string, string> = {
+  Jan: "01",
+  Feb: "02",
+  Mar: "03",
+  Apr: "04",
+  May: "05",
+  Jun: "06",
+  Jul: "07",
+  Aug: "08",
+  Sep: "09",
+  Oct: "10",
+  Nov: "11",
+  Dec: "12",
+};
+
+function toIsoDate(day: string, month: string, year: string): string {
+  const mm = MONTH_MAP[month] || "11";
+  const dd = day.padStart(2, "0");
+  return `${year}-${mm}-${dd}`;
+}
+
 export function buildKnowledgeGraphJsonLd() {
   const homeSeo = PAGE_SEO["/"];
   const sameAs = Array.from(
@@ -140,6 +163,105 @@ export function buildKnowledgeGraphJsonLd() {
         (s) => s.url.startsWith("https://") && !s.url.includes("wa.me")
       ).map((s) => s.url),
     ])
+  );
+
+  const videoNodes = [
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-orbyn`,
+      name: "Orbyn — Private Shared Space for Long-Distance Couples Demo",
+      description:
+        "Live interface walkthrough of Orbyn, QORVAYN's Next.js 15 and Supabase Realtime couples web application featuring a 24h dual-timezone dial, two skies, and live presence.",
+      thumbnailUrl: `${SITE_URL}/media/orbyn-poster.jpg`,
+      contentUrl: `${SITE_URL}/media/orbyn-demo.mp4`,
+      embedUrl: `${SITE_URL}/#projects`,
+      encodingFormat: "video/mp4",
+      duration: "PT8S",
+      uploadDate: "2026-12-23T00:00:00+06:00",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-qorvayn`,
+      name: "QORVAYN — Five-Product Technology Ecosystem Showcase",
+      description:
+        "Overview of the QORVAYN parent technology platform uniting RYNEKA, eSkypixx, GoalWear, Orbyn, SnowVayn, and the Qorvaynology studio.",
+      thumbnailUrl: `${SITE_URL}/media/qorvayn-poster.jpg`,
+      contentUrl: `${SITE_URL}/media/qorvayn-demo.mp4`,
+      embedUrl: `${SITE_URL}/#projects`,
+      encodingFormat: "video/mp4",
+      duration: "PT6S",
+      uploadDate: "2026-12-23T00:00:00+06:00",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-snowvayn-winter`,
+      name: "SnowVayn — Dark Winter Apparel Storefront Demo",
+      description:
+        "Interactive walkthrough of SnowVayn's dark alpine winter storefront at snowvayn.shop with hover back-views and mobile-first merchandising.",
+      thumbnailUrl: `${SITE_URL}/media/snowvayn-winter-poster.jpg`,
+      contentUrl: `${SITE_URL}/media/snowvayn-winter.mp4`,
+      embedUrl: `${SITE_URL}/#projects`,
+      encodingFormat: "video/mp4",
+      duration: "PT9S",
+      uploadDate: "2026-12-23T00:00:00+06:00",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": `${SITE_URL}/#video-snowvayn-pdp`,
+      name: "SnowVayn / SunVayn — Light Ice-White Product Detail View Demo",
+      description:
+        "Interactive walkthrough of SnowVayn's light ice-white product detail page showcasing unretouched fabric photography and verified buyer trust blocks.",
+      thumbnailUrl: `${SITE_URL}/media/snowvayn-pdp-poster.jpg`,
+      contentUrl: `${SITE_URL}/media/snowvayn-pdp.mp4`,
+      embedUrl: `${SITE_URL}/#projects`,
+      encodingFormat: "video/mp4",
+      duration: "PT7S",
+      uploadDate: "2026-12-23T00:00:00+06:00",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
+
+  const insightNodes = INSIGHTS_LIST.map((article) => {
+    const published = toIsoDate(article.day, article.month, article.year);
+    const isFounder = article.author === "Ryan Zannah";
+    return {
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/#insight-${article.id}`,
+      headline: article.title,
+      description: article.excerpt,
+      articleSection: article.category,
+      datePublished: published,
+      dateModified: published,
+      inLanguage: "en-US",
+      image: `${SITE_URL}${article.image}`,
+      url: `${SITE_URL}/#insights`,
+      mainEntityOfPage: { "@id": `${SITE_URL}/#webpage` },
+      author: isFounder
+        ? { "@id": `${SITE_URL}/#person` }
+        : {
+            "@type": "Person",
+            name: article.author,
+            jobTitle: article.authorRole,
+            worksFor: { "@id": `${SITE_URL}/#organization` },
+          },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    };
+  });
+
+  const teamEmployees = TEAM_MEMBERS.map((member) =>
+    member.id === "ryan-zannah"
+      ? { "@id": `${SITE_URL}/#person` }
+      : {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#team-${member.id}`,
+          name: member.name,
+          jobTitle: member.role,
+          image: `${SITE_URL}${member.photo}`,
+          worksFor: { "@id": `${SITE_URL}/#organization` },
+        }
   );
 
   return {
@@ -155,8 +277,8 @@ export function buildKnowledgeGraphJsonLd() {
         logo: {
           "@type": "ImageObject",
           url: `${SITE_URL}/brand/qorvaynology-mark-dark-bg.png`,
-          width: 512,
-          height: 512,
+          width: 1024,
+          height: 1024,
         },
         image: `${SITE_URL}/og-image.png`,
         description: homeSeo.description,
@@ -174,6 +296,7 @@ export function buildKnowledgeGraphJsonLd() {
         founder: {
           "@id": `${SITE_URL}/#person`,
         },
+        member: teamEmployees,
         address: [
           {
             "@type": "PostalAddress",
@@ -307,23 +430,45 @@ export function buildKnowledgeGraphJsonLd() {
         inLanguage: "en-US",
       },
       {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+        ],
+      },
+      {
         "@type": "WebPage",
         "@id": `${SITE_URL}/#webpage`,
         url: SITE_URL,
         name: homeSeo.title,
         description: homeSeo.description,
+        datePublished: "2026-11-18",
+        dateModified: homeSeo.lastModified,
         isPartOf: {
           "@id": `${SITE_URL}/#website`,
         },
         about: {
           "@id": `${SITE_URL}/#organization`,
         },
+        breadcrumb: {
+          "@id": `${SITE_URL}/#breadcrumb`,
+        },
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
         },
+        hasPart: videoNodes.map((v) => ({ "@id": v["@id"] })),
         inLanguage: "en-US",
       },
+      ...videoNodes,
+      ...insightNodes,
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,

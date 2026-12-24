@@ -200,6 +200,7 @@ export function ProjectArtwork({
             key={activeVideoSrc}
             src={activeVideoSrc}
             poster={activePosterSrc}
+            aria-label={`${config.title} product showcase — ${config.caption}`}
             autoPlay
             loop
             muted

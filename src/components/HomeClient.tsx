@@ -637,7 +637,7 @@ export default function QorvaynologyHomePage() {
 
                 <div className="mt-5 p-3.5 bg-[#EFF4FF]/80 border border-[#1E3A8A]/15 flex items-center justify-between">
                   <div className="flex -space-x-2">
-                    {TEAM_MEMBERS.map((m) => (
+                    {TEAM_MEMBERS.map((m, idx) => (
                       <TeamAvatar
                         key={m.id}
                         initials={m.initials}
@@ -645,6 +645,7 @@ export default function QorvaynologyHomePage() {
                         photo={m.photo}
                         tone={m.tone}
                         size="xs"
+                        priority={idx === 0}
                       />
                     ))}
                   </div>
