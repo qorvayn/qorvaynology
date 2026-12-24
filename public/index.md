@@ -24,8 +24,8 @@
 
 ## Payment Milestones
 
-- **Under $3,000 (`৳3,00,000`):** 50% upfront / 50% on delivery.
-- **$3,000 (`৳3,00,000`) and over:** 40% kickoff / 30% mid-build milestone / 30% launch handover.
+- **Under $3,000 (`৳1,20,000`):** 50% upfront / 50% on delivery.
+- **$3,000 (`৳1,20,000`) and over:** 40% kickoff / 30% mid-build milestone / 30% launch handover.
 - **Payment Methods:** Payoneer, Contra (0% fee), Upwork, or Fiverr internationally; bank transfer or bKash in Bangladesh.
 
 ## Selected Work & Ventures
@@ -56,7 +56,7 @@
 
 1. **How long does a typical project take?** Brand Identity: 1–2 weeks; UI/UX Design: 1–3 weeks; Launch Websites & E-Commerce: 2–4 weeks; Full-Stack Web Apps / MVPs: 4–10 weeks. Live Friday progress updates every week.
 2. **What does 'Qorvaynology' mean, and how does it relate to QORVAYN?** QORVAYN is our parent technology company (founded 10 March 2026 in Bangladesh) behind Orbyn and SnowVayn. Qorvaynology (launched November 2026) is the QORVAYN way of building offered to clients.
-3. **How do pricing, proposals, and payment milestones work?** Free 15–30 min discovery call, written 3-tier proposal in 24h. Under $3,000 (৳3,00,000): 50/50. $3,000+ (৳3,00,000+): 40/30/30.
+3. **How do pricing, proposals, and payment milestones work?** Free 15–30 min discovery call, written 3-tier proposal in 24h. Under $3,000 (৳1,20,000): 50/50. $3,000+ (৳1,20,000+): 40/30/30.
 4. **Can you work with our existing brand style, or do we need a full rebrand?** Both — we build around existing guides or deliver a Brand + Website bundle in one sprint.
 5. **Do you provide ongoing website or app support after launch?** Yes — 30 days of free post-launch support included, followed by an optional Care Plan ($100/mo or ৳3,000/mo) or Growth Retainer ($500–$2,000/mo).
 6. **Do you use generic templates or offer standalone video editing?** No resold templates, and we do not offer standalone client video editing.

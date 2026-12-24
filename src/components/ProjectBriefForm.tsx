@@ -544,7 +544,7 @@ export function ProjectBriefForm({
             } flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
             <span className="text-[11px] text-white/60">
-              3-tier proposal in 24h · Under $3k (৳3L): 50/50 · $3k+: 40/30/30
+              3-tier proposal in 24h · Under $3k (৳1.2L): 50/50 · $3k+ (৳1.2L+): 40/30/30
             </span>
             <button
               type="submit"

@@ -798,7 +798,7 @@ export const INSIGHTS_LIST: InsightArticle[] = [
     body: [
       "Founders in Bangladesh often hear wildly different quotes for an online store, from ৳15,000 resold WordPress themes to ৳5,00,000+ custom enterprise proposals. Understanding what drives cost helps you avoid slow templates that break under ad traffic.",
       "At Qorvaynology, our custom Next.js 16 e-commerce builds fall into three clear tiers: Basic Boutique Storefronts up to 25 products ($1,000 / ৳40,000), Standard Full-Catalog Stores with inventory, coupons, and courier sync ($2,200 / ৳75,000), and Premium Headless Flagships ($4,000 / ৳1,20,000) with custom accounts and multi-currency support.",
-      "Every storefront ships with mobile-first Figma UI, local bKash/SSLCommerz or international Stripe payments, technical SEO and schema markup, and 30 days of included post-launch support. Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery; projects $3,000+ use 40% / 30% / 30% milestones.",
+      "Every storefront ships with mobile-first Figma UI, local bKash/SSLCommerz or international Stripe payments, technical SEO and schema markup, and 30 days of included post-launch support. Projects under $3,000 (৳1,20,000) are billed 50% upfront and 50% on delivery; projects $3,000+ (৳1,20,000+) use 40% / 30% / 30% milestones.",
     ],
     keyTakeaways: [
       "Custom Next.js 16 storefronts in Bangladesh typically range from ৳40,000 ($1,000) to ৳1,20,000 ($4,000).",
@@ -928,7 +928,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Commercial",
     question: "How do pricing, proposals, and payment milestones work?",
     answer:
-      "After a free 15–30 minute discovery call, we send a written 3-tier proposal (Basic, Standard, Premium) within 24 hours. Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery. Projects $3,000 (৳3,00,000) and over use 40% / 30% / 30% milestones. International clients pay via Payoneer, Contra (0% fee), Upwork, or Fiverr; Bangladeshi clients pay via bank transfer or bKash.",
+      "After a free 15–30 minute discovery call, we send a written 3-tier proposal (Basic, Standard, Premium) within 24 hours. Projects under $3,000 (৳1,20,000) are billed 50% upfront and 50% on delivery. Projects $3,000 (৳1,20,000) and over use 40% / 30% / 30% milestones. International clients pay via Payoneer, Contra (0% fee), Upwork, or Fiverr; Bangladeshi clients pay via bank transfer or bKash.",
   },
   {
     id: "existing-brand",

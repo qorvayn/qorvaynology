@@ -87,7 +87,7 @@ const DELIVERY_STAGES = [
     artifacts: [
       "Written 3-tier scope & investment breakdown (USD or BDT)",
       "Stack recommendation (Next.js 16, Supabase, Figma)",
-      "Clear payment rule: under $3,000 (৳3,00,000) = 50/50 · $3,000+ (৳3,00,000+) = 40/30/30",
+      "Clear payment rule: under $3,000 (৳1,20,000) = 50/50 · $3,000+ (৳1,20,000+) = 40/30/30",
       "Shared project channel (WhatsApp, Slack, or Discord)",
     ],
   },
@@ -271,17 +271,17 @@ export default function QorvaynologyHomePage() {
   const totalEstimateBdt = currentTier.bdtAmount + oneTimeAddonBdt;
   const totalEstimate = currency === "USD" ? totalEstimateUsd : totalEstimateBdt;
 
-  // One payment rule everywhere: under $3,000 (৳3,00,000) = 50/50; $3,000+ (৳3,00,000+) = 40/30/30
+  // One payment rule everywhere: under $3,000 (৳1,20,000) = 50/50; $3,000+ (৳1,20,000+) = 40/30/30
   const isThreeMilestone =
-    currency === "USD" ? totalEstimateUsd >= 3000 : totalEstimateBdt >= 300000;
+    currency === "USD" ? totalEstimateUsd >= 3000 : totalEstimateBdt >= 120000;
   const milestoneHeading =
     currency === "USD"
       ? isThreeMilestone
         ? "$3,000+ · 40% / 30% / 30% MILESTONES"
         : "UNDER $3,000 · 50% UPFRONT / 50% ON DELIVERY"
       : isThreeMilestone
-        ? "৳3,00,000+ · 40% / 30% / 30% MILESTONES"
-        : "UNDER ৳3,00,000 · 50% UPFRONT / 50% ON DELIVERY";
+        ? "৳1,20,000+ · 40% / 30% / 30% MILESTONES"
+        : "UNDER ৳1,20,000 · 50% UPFRONT / 50% ON DELIVERY";
 
   const formatMoney = (amount: number) =>
     currency === "USD"

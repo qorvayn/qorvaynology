@@ -237,8 +237,8 @@ export default async function ServiceLandingRoute({
                 Transparent 3-Tier Pricing (USD &amp; BDT)
               </h2>
               <p className="mt-1.5 text-sm text-black/65">
-                Under $3,000 (৳3,00,000): 50% upfront / 50% on delivery.
-                $3,000+ (৳3,00,000+): 40% / 30% / 30% milestones.
+                Under $3,000 (৳1,20,000): 50% upfront / 50% on delivery.
+                $3,000+ (৳1,20,000+): 40% / 30% / 30% milestones.
               </p>
             </div>
             <Link

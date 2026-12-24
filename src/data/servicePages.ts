@@ -107,7 +107,7 @@ export const SERVICE_LANDING_PAGES: ServiceLandingPage[] = [
       {
         question: "How are Full-Stack Web App & MVP builds billed?",
         answer:
-          "Projects $3,000 (৳3,00,000) and over use 40% kickoff, 30% mid-build milestone, and 30% final delivery billing. Projects under $3,000 (৳3,00,000) are billed 50% upfront and 50% on delivery.",
+          "Projects $3,000 (৳1,20,000) and over use 40% kickoff, 30% mid-build milestone, and 30% final delivery billing. Projects under $3,000 (৳1,20,000) are billed 50% upfront and 50% on delivery.",
       },
       {
         question: "Do we receive full ownership of the code and Supabase schema?",
