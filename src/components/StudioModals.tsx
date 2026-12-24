@@ -186,18 +186,19 @@ export function ContactModal({
             className="relative w-full max-w-2xl studio-dark-surface text-white border border-white/15 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/12 bg-[#040711]/90">
-              <div className="flex items-center gap-3">
-                <ContinuumMark className="w-6 h-6" strokeColor="#FFFFFF" accentColor="#2563EB" />
-                <span className="font-mono-tech text-[11px] text-white/75">
-                  START A PROJECT · QORVAYNOLOGY STUDIO
+            <div className="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-white/12 bg-[#040711]/90">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ContinuumMark className="w-6 h-6 shrink-0" strokeColor="#FFFFFF" accentColor="#2563EB" />
+                <span className="font-mono-tech text-[10.5px] sm:text-[11px] text-white/80 whitespace-nowrap truncate">
+                  START A PROJECT
+                  <span className="hidden sm:inline"> · QORVAYNOLOGY STUDIO</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close contact dialog"
-                className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-pointer"
+                className="w-8 h-8 shrink-0 rounded-full border border-white/15 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

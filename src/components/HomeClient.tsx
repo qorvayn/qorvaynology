@@ -360,21 +360,15 @@ export default function QorvaynologyHomePage() {
             </span>
           </a>
 
-          {/* Right: Integrated Avatar + Start a Project 24H Pill + Menu Trigger */}
+          {/* Right: Start a Project 24H Pill + Menu Trigger */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => openContactWith("Discovery Call: Header CTA")}
-              className="group h-[38px] sm:h-[40px] pl-1.5 pr-3 sm:pl-2 sm:pr-4 rounded-full border border-white/25 bg-[#0B1020]/90 hover:border-[#2563EB] hover:bg-[#111B36] flex items-center gap-2 sm:gap-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
+              className="group h-[38px] sm:h-[40px] px-3.5 sm:px-4 rounded-full border border-white/25 bg-[#0B1020]/90 hover:border-[#2563EB] hover:bg-[#111B36] flex items-center gap-2 sm:gap-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
             >
-              <TeamAvatar
-                initials="RZ"
-                name="Ryan Zannah"
-                photo="/team/ryan-zannah.jpg"
-                size="xs"
-              />
               <span className="whitespace-nowrap">Start a Project</span>
-              <span className="inline-flex items-center gap-1 pl-1.5 border-l border-white/15 font-mono-tech text-[9.5px] text-[#93C5FD] whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 pl-2 border-l border-white/15 font-mono-tech text-[9.5px] text-[#93C5FD] whitespace-nowrap">
                 <span>24H</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] group-hover:scale-125 transition-transform" />
               </span>

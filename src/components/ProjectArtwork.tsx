@@ -264,9 +264,9 @@ export function ProjectArtwork({
               </span>
             </div>
 
-            <div className="absolute bottom-0 left-0 right-0 z-10 px-4 py-3 sm:px-6 sm:py-4 bg-gradient-to-t from-[#040711]/95 via-[#040711]/80 to-transparent flex items-end justify-between gap-4">
+            <div className="absolute bottom-0 left-0 right-0 z-10 px-4 py-3 sm:px-6 sm:py-3.5 bg-[#040711]/90 backdrop-blur-sm border-t border-white/10 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-display text-base sm:text-xl font-semibold tracking-[-0.025em] text-white truncate">
+                <div className="font-display text-sm sm:text-xl font-semibold tracking-[-0.025em] text-white truncate">
                   {config.title}
                 </div>
                 <div className="hidden sm:block text-xs text-white/70 truncate">
@@ -286,8 +286,8 @@ export function ProjectArtwork({
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 )}
-                <span className="font-mono-tech text-[10px] sm:text-[11px] text-white/90 group-hover:text-[#60A5FA] transition-colors whitespace-nowrap">
-                  View case study →
+                <span className="font-mono-tech text-[10px] sm:text-[11px] text-white group-hover:text-[#60A5FA] transition-colors whitespace-nowrap">
+                  <span className="hidden sm:inline">View </span>case study →
                 </span>
               </div>
             </div>
