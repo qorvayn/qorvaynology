@@ -539,7 +539,7 @@ export function ProjectBriefForm({
           <div
             className={`${
               stickyFooter
-                ? "sticky bottom-0 z-20 -mx-5 sm:-mx-8 px-5 sm:px-8 py-3.5 bg-[#050B1C] border-t border-white/15 mt-4 shadow-[0_-8px_24px_rgba(4,7,17,0.85)]"
+                ? "sticky bottom-0 z-20 -mx-5 sm:-mx-8 px-5 sm:px-8 py-4 bg-[#050B1C] border-t border-white/15 mt-4 shadow-[0_-8px_24px_rgba(4,7,17,0.85)]"
                 : "pt-1"
             } flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >

@@ -323,7 +323,7 @@ export function ContactModal({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 sm:px-8 pt-5 pb-2">
+            <div className="flex-1 overflow-y-auto px-5 sm:px-8 pt-5 pb-0">
               <h3
                 id="contact-modal-heading"
                 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-white"

@@ -498,7 +498,7 @@ export default function QorvaynologyHomePage() {
               </div>
             </div>
 
-            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between text-[10px] sm:text-[11px] font-mono-tech text-white/45 pt-3 border-t border-white/15 shrink-0">
+            <div className="max-w-[1354px] w-full mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[10px] sm:text-[11px] font-mono-tech text-white/45 pt-3 border-t border-white/15 shrink-0">
               <span>QORVAYNOLOGY® · EST. NOV 2026</span>
               <span>QORVAYN · BANGLADESH</span>
             </div>
@@ -516,11 +516,11 @@ export default function QorvaynologyHomePage() {
         <section
           id="top"
           aria-label="Qorvaynology Studio Overview"
-          className="relative w-full studio-dark-surface pt-24 pb-12 sm:pt-28 sm:pb-16 lg:min-h-[640px] lg:flex lg:flex-col lg:justify-between overflow-hidden"
+          className="relative w-full studio-dark-surface pt-20 pb-8 sm:pt-28 sm:pb-16 lg:min-h-[640px] lg:flex lg:flex-col lg:justify-between overflow-hidden"
         >
           <div aria-hidden="true" className="studio-grid-bg absolute inset-0 opacity-75 pointer-events-none" />
 
-          <div className="relative z-10 max-w-[1354px] w-full mx-auto px-5 sm:px-9 flex flex-col justify-between gap-9 sm:gap-12 my-auto">
+          <div className="relative z-10 max-w-[1354px] w-full mx-auto px-5 sm:px-9 flex flex-col justify-between gap-6 sm:gap-12 my-auto">
             {/* Eyebrow & Brand Authority */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] text-[#60A5FA]">
@@ -614,10 +614,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="studio"
           aria-labelledby="heading-studio"
-          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-9 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
               {/* Left 4 Columns: Thesis & 5-Builder Pod Summary */}
               <div className="lg:col-span-4 lg:sticky lg:top-24">
                 <SectionIndex num="01" label="STUDIO &amp; ORIGIN" />
@@ -665,7 +665,7 @@ export default function QorvaynologyHomePage() {
                   {STUDIO_FACTS.map((fact, idx) => (
                     <div
                       key={fact.title}
-                      className="p-5 sm:p-6 flex flex-col justify-between"
+                      className="p-4 sm:p-6 flex flex-col justify-between"
                     >
                       <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#525D73]">
                         0{idx + 1} / STUDIO FACT
@@ -777,7 +777,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="services"
           aria-labelledby="heading-services"
-          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-9 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
@@ -839,7 +839,7 @@ export default function QorvaynologyHomePage() {
                     key={srv.id}
                     type="button"
                     onClick={() => setOpenServiceId(srv.id)}
-                    className={`text-left p-5 sm:p-6 flex flex-col justify-between transition-colors cursor-pointer relative ${
+                    className={`text-left p-4 sm:p-6 flex flex-col justify-between transition-colors cursor-pointer relative ${
                       isSelected
                         ? "bg-[#EFF4FF]"
                         : "bg-white hover:bg-[#F8FAFF]"
@@ -892,7 +892,7 @@ export default function QorvaynologyHomePage() {
             </div>
 
             {/* Interactive Capability Blueprint Bar */}
-            <div className="mt-5 border border-[#1E3A8A]/30 bg-[#07122E] text-white p-5 sm:p-8">
+            <div className="mt-4 sm:mt-5 border border-[#1E3A8A]/30 bg-[#07122E] text-white p-4 sm:p-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-4 flex items-center gap-4">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#040711] border border-white/15 p-3.5 flex items-center justify-center shrink-0">
@@ -974,10 +974,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="projects"
           aria-labelledby="heading-projects"
-          className="studio-dark-surface text-white py-12 sm:py-18 border-b border-white/10"
+          className="studio-dark-surface text-white py-9 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 sm:mb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end mb-6 sm:mb-12">
               <div className="lg:col-span-6">
                 <SectionIndex
                   num="03"
@@ -1024,7 +1024,7 @@ export default function QorvaynologyHomePage() {
               </div>
             </div>
 
-            <div className="space-y-8 sm:space-y-12">
+            <div className="space-y-5 sm:space-y-12">
               {filteredProjects.map((project, idx) => (
                 <article
                   key={project.id}
@@ -1071,7 +1071,7 @@ export default function QorvaynologyHomePage() {
 
                   {/* Bottom 4-Cell Spec Strip */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-white/12 divide-y sm:divide-y-0 sm:divide-x divide-white/12 text-xs">
-                    <div className="p-3.5 sm:px-5">
+                    <div className="p-2.5 sm:px-5">
                       <div className="font-mono-tech text-[10px] text-white/45">
                         OWNER / STATUS
                       </div>
@@ -1079,7 +1079,7 @@ export default function QorvaynologyHomePage() {
                         {project.clientOrOwner}
                       </div>
                     </div>
-                    <div className="p-3.5 sm:px-5">
+                    <div className="p-2.5 sm:px-5">
                       <div className="font-mono-tech text-[10px] text-white/45">
                         DISCIPLINE
                       </div>
@@ -1087,7 +1087,7 @@ export default function QorvaynologyHomePage() {
                         {project.category}
                       </div>
                     </div>
-                    <div className="p-3.5 sm:px-5">
+                    <div className="p-2.5 sm:px-5">
                       <div className="font-mono-tech text-[10px] text-white/45">
                         STACK
                       </div>
@@ -1095,7 +1095,7 @@ export default function QorvaynologyHomePage() {
                         {project.stack}
                       </div>
                     </div>
-                    <div className="p-3.5 sm:px-5 flex items-center justify-between">
+                    <div className="p-2.5 sm:px-5 flex items-center justify-between">
                       <div>
                         <div className="font-mono-tech text-[10px] text-white/45">
                           KEY FACT
@@ -1119,10 +1119,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="pricing"
           aria-labelledby="heading-pricing"
-          className="bg-[#040711] text-white py-12 sm:py-18 border-b border-white/10"
+          className="bg-[#040711] text-white py-9 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-end mb-6 sm:mb-10">
               <div className="lg:col-span-7">
                 <SectionIndex
                   num="04"
@@ -1148,9 +1148,9 @@ export default function QorvaynologyHomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
               {/* Left 7 Cols: Interactive Calculator */}
-              <div className="lg:col-span-7 border border-[#2563EB]/35 bg-[#07122E]/85 p-5 sm:p-8">
+              <div className="lg:col-span-7 border border-[#2563EB]/35 bg-[#07122E]/85 p-4 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/12">
                   <div>
                     <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#60A5FA]">
@@ -1198,7 +1198,10 @@ export default function QorvaynologyHomePage() {
                       <button
                         key={pkg.id}
                         type="button"
-                        onClick={() => setSelectedPkgId(pkg.id)}
+                        onClick={() => {
+                          setSelectedPkgId(pkg.id);
+                          setSelectedAddons({});
+                        }}
                         className={`p-3.5 text-left border transition-colors cursor-pointer ${
                           isFullWidth ? "sm:col-span-2" : ""
                         } ${
@@ -1437,8 +1440,8 @@ export default function QorvaynologyHomePage() {
               </div>
 
               {/* Right 5 Cols: Sticky Live Summary Cards (Zero Price Desync, Zero Desktop Dead Space) */}
-              <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24 self-start">
-                <div className="border border-[#2563EB]/30 bg-[#07122E]/70 p-6">
+              <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:sticky lg:top-24 self-start">
+                <div className="border border-[#2563EB]/30 bg-[#07122E]/70 p-4 sm:p-6">
                   <div className="flex items-center justify-between pb-3 border-b border-white/12">
                     <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#60A5FA]">
                       /01 · FIXED-SCOPE ENGAGEMENT
@@ -1548,10 +1551,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="method"
           aria-labelledby="heading-method"
-          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-9 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
               <div className="lg:col-span-5">
                 <SectionIndex num="05" label="DELIVERY PROCESS" />
                 <h2
@@ -1610,7 +1613,7 @@ export default function QorvaynologyHomePage() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="border border-[#0A1633]/15 bg-white p-5 sm:p-8">
+                <div className="border border-[#0A1633]/15 bg-white p-4 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#0A1633]/12">
                     <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#1E3A8A]">
                       {activeStage.code}
@@ -1669,7 +1672,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="team"
           aria-labelledby="heading-team"
-          className="studio-dark-surface text-white py-12 sm:py-18 border-b border-white/10"
+          className="studio-dark-surface text-white py-9 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] w-full mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
@@ -1698,7 +1701,7 @@ export default function QorvaynologyHomePage() {
             </div>
 
             {/* Active Spotlight Card with Clean Non-Overlapping Selector Buttons */}
-            <div className="border border-white/15 bg-[#050B1C]/90 p-5 sm:p-8 mb-6">
+            <div className="border border-white/15 bg-[#050B1C]/90 p-4 sm:p-8 mb-4 sm:mb-6">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/12">
                 <div
                   role="tablist"
@@ -1815,7 +1818,7 @@ export default function QorvaynologyHomePage() {
                       key={member.id}
                       type="button"
                       onClick={() => setActiveTeamIdx(idx)}
-                      className={`p-5 text-left transition-colors cursor-pointer relative ${
+                      className={`p-3.5 sm:p-5 text-left transition-colors cursor-pointer relative ${
                         isSelected
                           ? "bg-[#0F2557]/75"
                           : "hover:bg-white/[0.04]"
@@ -1866,7 +1869,7 @@ export default function QorvaynologyHomePage() {
                       key={member.id}
                       type="button"
                       onClick={() => setActiveTeamIdx(idx)}
-                      className={`p-5 text-left transition-colors cursor-pointer relative ${
+                      className={`p-3.5 sm:p-5 text-left transition-colors cursor-pointer relative ${
                         isSelected
                           ? "bg-[#0F2557]/75"
                           : "hover:bg-white/[0.04]"
@@ -1917,7 +1920,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="insights"
           aria-labelledby="heading-insights"
-          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-9 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
@@ -1946,7 +1949,7 @@ export default function QorvaynologyHomePage() {
                 <article
                   key={article.id}
                   onClick={() => setActiveInsight(article)}
-                  className="py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center cursor-pointer group hover:bg-[#EFF4FF]/60 px-3 -mx-3 transition-colors"
+                  className="py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-5 items-center cursor-pointer group hover:bg-[#EFF4FF]/60 px-3 -mx-3 transition-colors"
                 >
                   <div className="lg:col-span-2 flex lg:flex-col justify-between items-baseline gap-2">
                     <span className="font-mono-tech text-[10px] tracking-[0.15em] text-[#1E3A8A]">
@@ -2025,10 +2028,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="faq"
           aria-labelledby="heading-faq"
-          className="paper-surface text-[#0A1633] py-12 sm:py-18"
+          className="paper-surface text-[#0A1633] py-9 sm:py-18"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
               <div className="lg:col-span-4">
                 <SectionIndex num="08" label="QUESTIONS &amp; TERMS" />
                 <h2
@@ -2068,7 +2071,7 @@ export default function QorvaynologyHomePage() {
                     const buttonId = `faq-trigger-${faq.id}`;
                     const panelId = `faq-panel-${faq.id}`;
                     return (
-                      <div key={faq.id} className="py-5">
+                      <div key={faq.id} className="py-3.5 sm:py-5">
                         <h3 className="m-0">
                           <button
                             ref={(el) => {
@@ -2135,13 +2138,13 @@ export default function QorvaynologyHomePage() {
       ===================================================================== */}
       <footer
         id="contact"
-        className="relative studio-dark-surface text-white pt-14 sm:pt-20 pb-10 border-t border-white/10 overflow-hidden"
+        className="relative studio-dark-surface text-white pt-10 sm:pt-20 pb-8 sm:pb-10 border-t border-white/10 overflow-hidden"
       >
         <div aria-hidden="true" className="studio-grid-bg absolute inset-0 opacity-60 pointer-events-none" />
 
         <div className="relative z-10 max-w-[1354px] mx-auto px-5 sm:px-9">
           {/* Top Manifesto & Direct Booking */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pb-10 border-b border-white/12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start pb-6 sm:pb-10 border-b border-white/12">
             <div className="lg:col-span-4 flex items-center gap-3">
               <ContinuumMark
                 className="w-8 h-8"
@@ -2201,8 +2204,8 @@ export default function QorvaynologyHomePage() {
           </div>
 
           {/* Middle Contact Channels, Directory & Full Brief Form */}
-          <div className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-8">
+          <div className="py-6 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            <div className="lg:col-span-5 space-y-5 sm:space-y-8">
               <div className="space-y-2">
                 <div className="font-mono-tech text-[10px] tracking-[0.16em] text-white/50 mb-2">
                   DIRECT CHANNELS
