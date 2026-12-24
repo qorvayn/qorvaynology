@@ -217,16 +217,12 @@ export function ProjectBriefForm({
   return (
     <div>
       {showDirectButtons && (
-        <div
-          className={`grid grid-cols-1 ${
-            compact ? "sm:grid-cols-2" : "sm:grid-cols-3"
-          } gap-2.5 mb-5`}
-        >
+        <div className="flex flex-wrap gap-2.5 mb-5">
           <a
             href="https://cal.com/qorvaynology"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-[#2563EB]/15 border border-[#2563EB]/45 hover:bg-[#2563EB]/25 transition-colors text-xs"
+            className="flex-1 min-w-[200px] flex items-center justify-between gap-2 px-3 py-2.5 bg-[#2563EB]/15 border border-[#2563EB]/45 hover:bg-[#2563EB]/25 transition-colors text-xs"
           >
             <span className="flex items-center gap-2 font-medium text-[#60A5FA] whitespace-nowrap">
               <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -238,7 +234,7 @@ export function ProjectBriefForm({
             href="https://wa.me/8801410831205"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white/[0.04] border border-white/15 hover:border-white/35 transition-colors text-xs"
+            className="flex-1 min-w-[235px] flex items-center justify-between gap-2 px-3 py-2.5 bg-white/[0.04] border border-white/15 hover:border-white/35 transition-colors text-xs"
           >
             <span className="flex items-center gap-2 text-white/90 whitespace-nowrap">
               <Phone className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
@@ -249,7 +245,7 @@ export function ProjectBriefForm({
           {!compact && (
             <a
               href="mailto:qorvaynology@gmail.com"
-              className="flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white/[0.04] border border-white/15 hover:border-white/35 transition-colors text-xs"
+              className="flex-1 min-w-[215px] flex items-center justify-between gap-2 px-3 py-2.5 bg-white/[0.04] border border-white/15 hover:border-white/35 transition-colors text-xs"
             >
               <span className="flex items-center gap-2 text-white/90 min-w-0">
                 <Mail className="w-3.5 h-3.5 text-white/55 shrink-0" />

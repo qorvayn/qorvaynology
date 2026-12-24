@@ -172,10 +172,11 @@ export function ProjectArtwork({
               type="button"
               onClick={() => setViewMode("light")}
               aria-pressed={viewMode === "light"}
+              style={viewMode === "light" ? { color: "#040711" } : undefined}
               className={`px-2.5 py-1 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === "light"
-                  ? "bg-white text-[#0A1633] font-semibold"
-                  : "text-white/70 hover:text-white"
+                  ? "bg-[#F1F5F9] text-slate-950 font-semibold"
+                  : "text-white/75 hover:text-white"
               }`}
             >
               Light Product View
