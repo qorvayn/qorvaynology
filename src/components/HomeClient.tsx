@@ -21,6 +21,7 @@ import {
   PRICING_PACKAGES,
   PROJECTS_LIST,
   ProjectCaseStudy,
+  SCOPE_ADDONS,
   SERVICES_LIST,
   STUDIO_FACTS,
   TEAM_MEMBERS,
@@ -69,37 +70,6 @@ const SERVICE_SCOPE_COUNTS: Record<string, { num: string; unit: string }> = {
   "ai-automation": { num: "24", unit: "Hr Scope" },
   "growth-retainer": { num: "04", unit: "Sprints/Mo" },
 };
-
-const SCOPE_ADDONS = [
-  {
-    id: "copywriting",
-    label: "Editorial Copywriting (per 5 pages)",
-    usd: 150,
-    bdt: 10000,
-    recurring: false,
-  },
-  {
-    id: "extra-pages",
-    label: "2 Additional Custom Pages / Views",
-    usd: 120,
-    bdt: 8000,
-    recurring: false,
-  },
-  {
-    id: "seo-schema",
-    label: "Technical SEO, OpenGraph & Schema Pack",
-    usd: 150,
-    bdt: 12000,
-    recurring: false,
-  },
-  {
-    id: "care-plan",
-    label: "Post-30d Monthly Care Plan (/mo)",
-    usd: 100,
-    bdt: 3000,
-    recurring: true,
-  },
-];
 
 const DELIVERY_STAGES = [
   {
@@ -197,12 +167,7 @@ export default function QorvaynologyHomePage() {
   const [selectedPkgId, setSelectedPkgId] = useState<string>("launch-website");
   const [selectedTierIdx, setSelectedTierIdx] = useState<number>(1);
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>(
-    {
-      copywriting: false,
-      "extra-pages": false,
-      "seo-schema": false,
-      "care-plan": false,
-    }
+    () => Object.fromEntries(SCOPE_ADDONS.map((a) => [a.id, false]))
   );
 
   // Delivery stage index (0..3) and Team member index (0..4)
@@ -282,17 +247,25 @@ export default function QorvaynologyHomePage() {
   const activeStage = DELIVERY_STAGES[activeStageIdx] || DELIVERY_STAGES[0];
   const activeMember = TEAM_MEMBERS[activeTeamIdx] || TEAM_MEMBERS[0];
 
-  // Scope calculator math (single source of truth from PRICING_PACKAGES)
-  const oneTimeAddonUsd = SCOPE_ADDONS.reduce(
-    (sum, addon) => (!addon.recurring && selectedAddons[addon.id] ? sum + addon.usd : sum),
+  // Package-scoped add-ons: hide web-only add-ons on Brand Identity and exclude hidden ones from totals
+  const visibleAddons = SCOPE_ADDONS.filter((addon) =>
+    addon.applicablePackages.includes(selectedPkgId)
+  );
+
+  const oneTimeAddonUsd = visibleAddons.reduce(
+    (sum, addon) =>
+      !addon.recurring && selectedAddons[addon.id] ? sum + addon.usd : sum,
     0
   );
-  const oneTimeAddonBdt = SCOPE_ADDONS.reduce(
-    (sum, addon) => (!addon.recurring && selectedAddons[addon.id] ? sum + addon.bdt : sum),
+  const oneTimeAddonBdt = visibleAddons.reduce(
+    (sum, addon) =>
+      !addon.recurring && selectedAddons[addon.id] ? sum + addon.bdt : sum,
     0
   );
 
-  const hasCarePlan = !!selectedAddons["care-plan"];
+  const hasCarePlan =
+    visibleAddons.some((a) => a.id === "care-plan") &&
+    !!selectedAddons["care-plan"];
   const totalEstimateUsd = currentTier.usdAmount + oneTimeAddonUsd;
   const totalEstimateBdt = currentTier.bdtAmount + oneTimeAddonBdt;
   const totalEstimate = currency === "USD" ? totalEstimateUsd : totalEstimateBdt;
@@ -314,9 +287,9 @@ export default function QorvaynologyHomePage() {
       ? `$${amount.toLocaleString("en-US")}`
       : `৳${amount.toLocaleString("en-IN")}`;
 
-  const activeAddonNames = SCOPE_ADDONS.filter((a) => selectedAddons[a.id]).map(
-    (a) => a.label
-  );
+  const activeAddonNames = visibleAddons
+    .filter((a) => selectedAddons[a.id])
+    .map((a) => a.label);
 
   const filteredProjects =
     selectedProjectCategory === "All"
@@ -341,13 +314,13 @@ export default function QorvaynologyHomePage() {
       >
         <nav
           aria-label="Primary navigation"
-          className="max-w-[1400px] mx-auto px-4 sm:px-8 h-[60px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-4"
+          className="max-w-[1400px] mx-auto px-4 sm:px-8 h-[64px] flex items-center justify-between gap-2 sm:gap-4"
         >
           {/* Left: Continuum Mark + Unified Qorvaynology® Wordmark */}
           <a
             href="#top"
             aria-label="Qorvaynology Home"
-            className="group inline-flex items-center gap-2 sm:gap-2.5 text-white shrink-0"
+            className="group inline-flex items-center gap-2 sm:gap-2.5 text-white shrink-0 min-h-[44px]"
           >
             <ContinuumMark
               className="w-7 h-7 sm:w-8 sm:h-8 transition-transform duration-300 group-hover:scale-105"
@@ -360,12 +333,12 @@ export default function QorvaynologyHomePage() {
             </span>
           </a>
 
-          {/* Right: Start a Project 24H Pill + Menu Trigger */}
+          {/* Right: Start a Project 24H Pill + Menu Trigger (44px accessible touch targets) */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => openContactWith("Discovery Call: Header CTA")}
-              className="group h-[38px] sm:h-[40px] px-3.5 sm:px-4 rounded-full border border-white/25 bg-[#0B1020]/90 hover:border-[#2563EB] hover:bg-[#111B36] flex items-center gap-2 sm:gap-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
+              className="group min-h-[44px] sm:min-h-[40px] px-3.5 sm:px-4 rounded-full border border-white/25 bg-[#0B1020]/90 hover:border-[#2563EB] hover:bg-[#111B36] flex items-center gap-2 sm:gap-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
             >
               <span className="whitespace-nowrap">Start a Project</span>
               <span className="inline-flex items-center gap-1.5 pl-2 border-l border-white/15 font-mono-tech text-[9.5px] text-[#93C5FD] whitespace-nowrap">
@@ -379,7 +352,7 @@ export default function QorvaynologyHomePage() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="h-[38px] w-[38px] sm:h-[40px] sm:w-[40px] rounded-full border border-white/20 hover:border-white/50 bg-[#0B1020]/90 flex items-center justify-center gap-1 cursor-pointer transition-colors"
+              className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] rounded-full border border-white/20 hover:border-white/50 bg-[#0B1020]/90 flex items-center justify-center gap-1 cursor-pointer transition-colors"
             >
               <span className="w-1 h-1 rounded-full bg-white" />
               <span className="w-1 h-1 rounded-full bg-white" />
@@ -403,9 +376,9 @@ export default function QorvaynologyHomePage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "-3%" }}
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-            className="fixed inset-0 z-50 studio-dark-surface text-white flex flex-col justify-between p-5 sm:p-10 max-h-screen overflow-y-auto"
+            className="fixed inset-0 z-50 studio-dark-surface text-white flex flex-col justify-between p-5 pb-12 sm:p-10 h-[100dvh] overflow-y-auto"
           >
-            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between border-b border-white/15 pb-4 shrink-0">
+            <div className="max-w-[1354px] w-full mx-auto flex items-center justify-between border-b border-white/15 pb-3.5 shrink-0">
               <div className="flex items-center gap-2.5">
                 <ContinuumMark
                   className="w-7 h-7"
@@ -420,17 +393,17 @@ export default function QorvaynologyHomePage() {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-xs hover:bg-white hover:text-[#040711] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-white/25 text-xs hover:bg-white hover:text-[#040711] transition-colors cursor-pointer"
               >
                 <span>Close</span>
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="max-w-[1354px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 my-auto py-6">
+            <div className="max-w-[1354px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 my-auto py-4 sm:py-6">
               <nav
                 aria-label="Section directory"
-                className="md:col-span-7 flex flex-col gap-1.5 sm:gap-2.5"
+                className="md:col-span-7 flex flex-col gap-0.5 sm:gap-2"
               >
                 {[
                   { idx: "00", label: "Overview", href: "#top" },
@@ -447,7 +420,7 @@ export default function QorvaynologyHomePage() {
                     key={item.idx}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="group flex items-baseline gap-4 py-1 text-2xl sm:text-3xl font-display font-semibold tracking-[-0.03em] text-white/80 hover:text-white transition-colors"
+                    className="group flex items-baseline gap-3.5 py-1 text-xl sm:text-3xl font-display font-semibold tracking-[-0.03em] text-white/80 hover:text-white transition-colors"
                   >
                     <span className="font-mono-tech text-[11px] text-[#60A5FA] opacity-80">
                       /{item.idx}
@@ -459,15 +432,15 @@ export default function QorvaynologyHomePage() {
                 ))}
               </nav>
 
-              <div className="md:col-span-5 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/15 pt-5 md:pt-0 md:pl-8">
+              <div className="md:col-span-5 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/15 pt-4 md:pt-0 md:pl-8">
                 <div>
-                  <div className="font-mono-tech text-[11px] text-[#60A5FA] mb-2">
+                  <div className="font-mono-tech text-[11px] text-[#60A5FA] mb-1.5">
                     DIRECT CONTACT
                   </div>
-                  <p className="font-display text-lg font-medium text-white">
+                  <p className="font-display text-base sm:text-lg font-medium text-white">
                     The five-person QORVAYN product team, available for selected client builds.
                   </p>
-                  <div className="mt-3 space-y-1.5 text-xs text-white/75">
+                  <div className="mt-2.5 space-y-1 text-xs text-white/75">
                     <div>Kushtia &amp; Dhaka, Bangladesh · Remote Worldwide</div>
                     <div>
                       <a
@@ -480,12 +453,12 @@ export default function QorvaynologyHomePage() {
                     <div className="whitespace-nowrap">+880 1410-831205</div>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2.5">
+                  <div className="mt-4 flex flex-wrap gap-2.5">
                     <a
                       href="https://cal.com/qorvaynology"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-4 py-2.5 rounded-full text-xs font-semibold hover:bg-white hover:text-[#040711] transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-4 py-2.5 min-h-[40px] rounded-full text-xs font-semibold hover:bg-white hover:text-[#040711] transition-colors"
                     >
                       <Calendar className="w-3.5 h-3.5" />
                       <span>Book Discovery Call</span>
@@ -496,19 +469,19 @@ export default function QorvaynologyHomePage() {
                         setMenuOpen(false);
                         openContactWith("Project Brief from Menu");
                       }}
-                      className="inline-flex items-center gap-2 border border-white/25 px-4 py-2.5 rounded-full text-xs font-medium hover:bg-white hover:text-[#040711] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 border border-white/25 px-4 py-2.5 min-h-[40px] rounded-full text-xs font-medium hover:bg-white hover:text-[#040711] transition-colors cursor-pointer"
                     >
                       <span>Send Project Brief</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-white/15">
-                  <div className="font-mono-tech text-[10px] text-white/50 mb-2.5">
+                <div className="mt-5 pt-4 border-t border-white/15">
+                  <div className="font-mono-tech text-[10px] text-white/50 mb-2">
                     OFFICIAL PROFILES
                   </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/75">
-                    {VERIFIED_SOCIALS.slice(0, 8).map((s) => (
+                  <div className="flex flex-wrap gap-x-3.5 gap-y-2 text-xs text-white/80">
+                    {VERIFIED_SOCIALS.map((s) => (
                       <a
                         key={s.label}
                         href={s.url}
@@ -537,36 +510,61 @@ export default function QorvaynologyHomePage() {
       ===================================================================== */}
       <main id="main-content">
         {/* ===================================================================
-            SECTION 00: HERO — Clean High-Contrast Midnight Navy Architecture
+            SECTION 00: HERO — Elite Agency Authority + Primary CTAs
         =================================================================== */}
         <section
           id="top"
           aria-label="Qorvaynology Studio Overview"
-          className="relative w-full studio-dark-surface pt-24 pb-12 sm:pt-28 sm:pb-16 lg:min-h-[680px] lg:flex lg:flex-col lg:justify-between border-b border-white/10 overflow-hidden"
+          className="relative w-full studio-dark-surface pt-24 pb-12 sm:pt-28 sm:pb-16 lg:min-h-[640px] lg:flex lg:flex-col lg:justify-between overflow-hidden"
         >
           <div aria-hidden="true" className="studio-grid-bg absolute inset-0 opacity-75 pointer-events-none" />
 
-          <div className="relative z-10 max-w-[1354px] w-full mx-auto px-5 sm:px-9 flex flex-col justify-between gap-10 sm:gap-14 my-auto">
-            {/* Top Overview Bar */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-7">
-                <p className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] text-[#60A5FA]">
-                  00 / STUDIO OVERVIEW
-                </p>
-                <p className="mt-2 text-xs sm:text-sm font-medium text-white/85">
-                  Free 15–30 min discovery call · Written 3-tier scope in 24h
-                </p>
-              </div>
-              <div className="lg:col-span-5 lg:text-right">
-                <p className="font-display text-lg sm:text-2xl font-semibold leading-[1.25] tracking-[-0.03em] text-white">
-                  Brand Systems, Figma UI/UX &amp; Next.js 16 Web Applications
-                </p>
-              </div>
+          <div className="relative z-10 max-w-[1354px] w-full mx-auto px-5 sm:px-9 flex flex-col justify-between gap-9 sm:gap-12 my-auto">
+            {/* Eyebrow & Brand Authority */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.16em] text-[#60A5FA]">
+                QORVAYNOLOGY® · DESIGN &amp; WEB APP STUDIO BY QORVAYN
+              </p>
+              <p className="text-xs font-medium text-white/75">
+                Free 15–30 min discovery call · Written 3-tier scope in 24h
+              </p>
             </div>
 
-            {/* Center Row: 4 Core Disciplines + Monumental H1 Wordmark */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8 pt-2">
-              <div className="lg:col-span-4 space-y-2">
+            {/* Main Positioning Headline + 2 Primary CTAs + Core Disciplines */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-8">
+              <div className="lg:col-span-8">
+                <h1 className="font-display font-semibold text-white text-[clamp(2.15rem,5.2vw,68px)] leading-[1.04] tracking-[-0.038em] max-w-[18ch] text-balance">
+                  Brand systems, Figma UI/UX &amp; production Next.js web apps.
+                </h1>
+
+                <p className="mt-4 text-sm sm:text-base text-white/75 max-w-[560px] leading-relaxed">
+                  Built by the five-person product team shipping Orbyn and
+                  SnowVayn. One unified studio for strategy, design, full-stack
+                  engineering, and launch.
+                </p>
+
+                <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openContactWith("Discovery Call: Hero CTA")}
+                    className="min-h-[46px] px-6 py-3 bg-[#2563EB] hover:bg-white text-white hover:text-[#040711] font-mono-tech text-[11px] tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <span>Start a Project — 24h Scope</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  </button>
+                  <a
+                    href="#projects"
+                    className="min-h-[46px] px-6 py-3 border border-white/25 hover:border-white text-white hover:bg-white/10 font-mono-tech text-[11px] tracking-[0.14em] inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>View Selected Work ↓</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 space-y-2 border-t lg:border-t-0 lg:border-l border-white/12 pt-5 lg:pt-0 lg:pl-7">
+                <div className="font-mono-tech text-[10px] text-white/50 mb-2">
+                  CORE DISCIPLINES
+                </div>
                 {HERO_SERVICES.map((srv, idx) => {
                   const isActive = activeHeroService === srv.id;
                   return (
@@ -575,7 +573,7 @@ export default function QorvaynologyHomePage() {
                       href="#services"
                       onMouseEnter={() => setActiveHeroService(srv.id)}
                       onClick={() => setOpenServiceId(srv.id)}
-                      className="group flex items-center justify-between text-xs sm:text-sm font-medium text-white/85 hover:text-white py-1 border-b border-white/10 transition-colors"
+                      className="group flex items-center justify-between text-xs sm:text-sm font-medium text-white/85 hover:text-white py-1.5 border-b border-white/10 transition-colors"
                     >
                       <span className="flex items-center gap-2.5">
                         <span className="font-mono-tech text-[10px] text-[#60A5FA]">
@@ -594,34 +592,20 @@ export default function QorvaynologyHomePage() {
                   );
                 })}
               </div>
-
-              <div className="lg:col-span-8 flex items-end justify-between gap-4">
-                <h1 className="font-display font-semibold text-white text-[clamp(2.5rem,7.8vw,108px)] leading-[0.98] tracking-[-0.04em] whitespace-nowrap">
-                  Qorvaynology
-                  <RegisteredMark className="text-[clamp(0.95rem,2.2vw,26px)] ml-1 text-[#60A5FA]" />
-                </h1>
-
-                <div className="hidden sm:flex items-center pb-2 shrink-0">
-                  <ContinuumMark
-                    className="w-8 h-8"
-                    strokeColor="#FFFFFF"
-                    accentColor="#2563EB"
-                  />
-                </div>
-              </div>
             </div>
 
-            {/* Bottom Architectural Metadata Strip */}
-            <div className="pt-4 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono-tech text-[9.5px] sm:text-[10px] tracking-[0.14em] text-white/75">
-              <div>STUDIO EST. NOV 2026</div>
-              <div>QORVAYN FOUNDED 10 MAR 2026</div>
-              <div>KUSHTIA &amp; DHAKA · REMOTE</div>
-              <div className="lg:text-right">
-                STUDIO SITE: NEXT.JS 16 · FRAMER MOTION
+            {/* Bottom Agency Credibility Strip */}
+            <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[9.5px] sm:text-[10px] tracking-[0.14em] text-white/75">
+              <div>STUDIO EST. NOV 2026 · QORVAYN FOUNDED 10 MAR 2026</div>
+              <div>
+                BASED IN BANGLADESH · WORKING WORLDWIDE · 30-DAY POST-LAUNCH
+                SUPPORT
               </div>
             </div>
           </div>
         </section>
+
+        <div aria-hidden="true" className="hero-to-light-bridge" />
 
         {/* ===================================================================
             SECTION 01: STUDIO & ORIGIN
@@ -629,11 +613,11 @@ export default function QorvaynologyHomePage() {
         <section
           id="studio"
           aria-labelledby="heading-studio"
-          className="paper-surface text-[#0A1633] py-14 sm:py-22 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              {/* Left 4 Columns: Thesis & Founder Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left 4 Columns: Thesis & 5-Builder Pod Summary */}
               <div className="lg:col-span-4 lg:sticky lg:top-24">
                 <SectionIndex num="01" label="STUDIO &amp; ORIGIN" />
 
@@ -644,41 +628,12 @@ export default function QorvaynologyHomePage() {
                   Built by the team shipping QORVAYN&apos;s own software.
                 </h2>
 
-                <p className="mt-3.5 text-sm leading-[1.65] text-[#525D73]">
+                <p className="mt-3 text-sm leading-[1.65] text-[#525D73]">
                   QORVAYN was founded on 10 March 2026 in Bangladesh by Ryan
                   Zannah and Siyami Muntaha Saba. Qorvaynology brings our
                   five-person product design and engineering pod directly to
                   client builds.
                 </p>
-
-                <div className="mt-6 pt-5 border-t border-[#0A1633]/12 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <TeamAvatar
-                      initials="RZ"
-                      name="Ryan Zannah"
-                      photo="/team/ryan-zannah.jpg"
-                      size="sm"
-                    />
-                    <div>
-                      <div className="text-xs font-semibold text-[#0A1633]">
-                        Ryan Zannah
-                      </div>
-                      <div className="text-[11px] text-[#525D73]">
-                        Founder &amp; CEO · Kushtia &amp; Dhaka
-                      </div>
-                    </div>
-                  </div>
-
-                  <a
-                    href="https://cal.com/qorvaynology"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#1E3A8A] hover:text-[#2563EB] transition-colors"
-                  >
-                    <span>CAL.COM</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
 
                 <div className="mt-5 p-3.5 bg-[#EFF4FF]/80 border border-[#1E3A8A]/15 flex items-center justify-between">
                   <div className="flex -space-x-2">
@@ -693,9 +648,12 @@ export default function QorvaynologyHomePage() {
                       />
                     ))}
                   </div>
-                  <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#0A1633]">
-                    05 CORE BUILDERS
-                  </span>
+                  <a
+                    href="#team"
+                    className="font-mono-tech text-[10px] tracking-[0.14em] text-[#1E3A8A] hover:text-[#2563EB] transition-colors"
+                  >
+                    MEET THE 05 BUILDERS →
+                  </a>
                 </div>
               </div>
 
@@ -817,7 +775,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="services"
           aria-labelledby="heading-services"
-          className="paper-surface text-[#0A1633] py-14 sm:py-22 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
@@ -1014,7 +972,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="projects"
           aria-labelledby="heading-projects"
-          className="studio-dark-surface text-white py-14 sm:py-22 border-b border-white/10"
+          className="studio-dark-surface text-white py-12 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 sm:mb-12">
@@ -1151,7 +1109,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="pricing"
           aria-labelledby="heading-pricing"
-          className="bg-[#040711] text-white py-14 sm:py-22 border-b border-white/10"
+          className="bg-[#040711] text-white py-12 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
@@ -1307,13 +1265,13 @@ export default function QorvaynologyHomePage() {
                   </div>
                 </div>
 
-                {/* Step 3: Add-Ons */}
+                {/* Step 3: Package-Scoped Optional Add-Ons */}
                 <div className="mt-6 pt-5 border-t border-white/12">
                   <div className="font-mono-tech text-[10px] tracking-[0.16em] text-[#60A5FA] mb-3">
-                    STEP 03 / OPTIONAL ADD-ONS
+                    STEP 03 / OPTIONAL ADD-ONS FOR {currentPackage.name.toUpperCase()}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {SCOPE_ADDONS.map((addon) => {
+                    {visibleAddons.map((addon) => {
                       const checked = !!selectedAddons[addon.id];
                       const priceText =
                         currency === "USD"
@@ -1468,8 +1426,8 @@ export default function QorvaynologyHomePage() {
                 </div>
               </div>
 
-              {/* Right 5 Cols: Clean Architectural Summary Cards (Zero Clipped Circles) */}
-              <div className="lg:col-span-5 space-y-5">
+              {/* Right 5 Cols: Sticky Live Summary Cards (Zero Price Desync, Zero Desktop Dead Space) */}
+              <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-24 self-start">
                 <div className="border border-[#2563EB]/30 bg-[#07122E]/70 p-6">
                   <div className="flex items-center justify-between pb-3 border-b border-white/12">
                     <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#60A5FA]">
@@ -1487,13 +1445,29 @@ export default function QorvaynologyHomePage() {
                         FIXED
                       </span>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="font-mono-tech text-[10px] text-[#60A5FA]">
-                        {currentPackage.name.toUpperCase()}
+                        {currentPackage.name.toUpperCase()} ·{" "}
+                        {currentTier.tierName.toUpperCase()}
                       </div>
                       <div className="mt-0.5 font-display text-3xl font-semibold text-white">
-                        {currency === "USD" ? currentTier.usd : currentTier.bdt}
+                        {formatMoney(totalEstimate)}
+                        {selectedPkgId === "webapp-mvp" &&
+                          selectedTierIdx === 2 && (
+                            <span className="text-xl text-[#60A5FA]">+</span>
+                          )}
                       </div>
+                      {hasCarePlan && (
+                        <div className="mt-1 inline-block font-mono-tech text-[9.5px] px-2 py-0.5 bg-[#2563EB]/20 border border-[#2563EB]/45 text-[#93C5FD]">
+                          + {currency === "USD" ? "$100/mo" : "৳3,000/mo"} CARE
+                        </div>
+                      )}
+                      {activeAddonNames.length > 0 && (
+                        <div className="mt-1.5 text-[11px] text-white/60">
+                          Includes {activeAddonNames.length} selected add-on
+                          {activeAddonNames.length > 1 ? "s" : ""}
+                        </div>
+                      )}
                       <p className="mt-2 text-xs text-white/70 leading-relaxed">
                         Written scope, weekly Friday staging demos, full GitHub
                         &amp; Figma ownership, and 30 days of included support.
@@ -1564,7 +1538,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="method"
           aria-labelledby="heading-method"
-          className="paper-surface text-[#0A1633] py-14 sm:py-22 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -1662,33 +1636,16 @@ export default function QorvaynologyHomePage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#0A1633]/12 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <TeamAvatar
-                        initials={activeStage.leadInitials}
-                        name={activeStage.lead}
-                        photo={activeStage.leadPhoto}
-                        size="sm"
-                      />
-                      <div>
-                        <div className="text-xs font-semibold text-[#0A1633]">
-                          Stage Lead: {activeStage.lead}
-                        </div>
-                        <div className="text-[11px] text-[#525D73]">
-                          {activeStage.leadRole}
-                        </div>
-                      </div>
+                  <div className="mt-5 pt-4 border-t border-[#0A1633]/12 flex flex-wrap items-center justify-between gap-3 text-xs text-[#525D73]">
+                    <div>
+                      <span className="font-semibold text-[#0A1633]">
+                        Stage Lead: {activeStage.lead}
+                      </span>{" "}
+                      · {activeStage.leadRole}
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openContactWith(`Discovery Call: ${activeStage.title}`)
-                      }
-                      className="px-4 py-2.5 bg-[#0A1633] hover:bg-[#1E3A8A] text-white font-mono-tech text-[10px] tracking-[0.14em] transition-colors cursor-pointer"
-                    >
-                      BOOK 15–30M CALL →
-                    </button>
+                    <span className="font-mono-tech text-[10px] text-[#1E3A8A]">
+                      WRITTEN SIGN-OFF CHECKPOINT
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1702,7 +1659,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="team"
           aria-labelledby="heading-team"
-          className="studio-dark-surface text-white py-14 sm:py-22 border-b border-white/10"
+          className="studio-dark-surface text-white py-12 sm:py-18 border-b border-white/10"
         >
           <div className="max-w-[1354px] w-full mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
@@ -1950,7 +1907,7 @@ export default function QorvaynologyHomePage() {
         <section
           id="insights"
           aria-labelledby="heading-insights"
-          className="paper-surface text-[#0A1633] py-14 sm:py-22 border-b border-[#0A1633]/10"
+          className="paper-surface text-[#0A1633] py-12 sm:py-18 border-b border-[#0A1633]/10"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
@@ -2048,10 +2005,10 @@ export default function QorvaynologyHomePage() {
         <section
           id="faq"
           aria-labelledby="heading-faq"
-          className="paper-surface text-[#0A1633] py-14 sm:py-22"
+          className="paper-surface text-[#0A1633] py-12 sm:py-18"
         >
           <div className="max-w-[1354px] mx-auto px-5 sm:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-4">
                 <SectionIndex num="08" label="QUESTIONS &amp; TERMS" />
                 <h2
@@ -2062,35 +2019,15 @@ export default function QorvaynologyHomePage() {
                 </h2>
                 <p className="mt-3 text-xs sm:text-sm leading-[1.6] text-[#525D73]">
                   Answers on timelines, payment milestones, ownership, and
-                  post-launch support.
-                </p>
-
-                <div className="mt-6 p-4 border border-[#0A1633]/15 bg-white">
-                  <div className="flex items-center gap-3">
-                    <TeamAvatar
-                      initials="RZ"
-                      name="Ryan Zannah"
-                      photo="/team/ryan-zannah.jpg"
-                      size="sm"
-                    />
-                    <div>
-                      <div className="text-xs font-semibold text-[#0A1633]">
-                        Ryan Zannah
-                      </div>
-                      <div className="text-[11px] text-[#525D73]">
-                        Founder &amp; CEO · Replies within 24h
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openContactWith("Direct Question from FAQ")}
-                    className="mt-3.5 w-full py-2.5 px-4 bg-[#0B1B46] hover:bg-[#1E3A8A] text-white font-mono-tech text-[10px] tracking-[0.14em] flex items-center justify-between transition-colors cursor-pointer"
+                  post-launch support. Have another question? Jump to the{" "}
+                  <a
+                    href="#contact"
+                    className="text-[#1E3A8A] underline underline-offset-4 hover:text-[#2563EB]"
                   >
-                    <span>ASK A DIRECT QUESTION</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                    project brief below
+                  </a>
+                  .
+                </p>
               </div>
 
               <div className="lg:col-span-8">
@@ -2376,9 +2313,9 @@ export default function QorvaynologyHomePage() {
               <div className="mt-0.5">Bangladesh</div>
             </div>
             <div className="lg:col-span-2">
-              <div>Studio Site Stack</div>
+              <div>Delivery Standard</div>
               <div className="text-white font-medium mt-0.5">
-                Next.js 16 &amp; Framer Motion
+                30-Day Post-Launch Support
               </div>
             </div>
             <div className="lg:col-span-4">

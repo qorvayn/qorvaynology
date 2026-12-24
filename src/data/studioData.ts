@@ -86,6 +86,86 @@ export interface FaqItem {
   category: string;
 }
 
+export interface ScopeAddon {
+  id: string;
+  label: string;
+  usd: number;
+  bdt: number;
+  recurring: boolean;
+  applicablePackages: string[];
+}
+
+export const SCOPE_ADDONS: ScopeAddon[] = [
+  {
+    id: "copywriting",
+    label: "Editorial Copywriting (per 5 pages)",
+    usd: 150,
+    bdt: 10000,
+    recurring: false,
+    applicablePackages: [
+      "launch-website",
+      "ecommerce-store",
+      "brand-website-bundle",
+      "webapp-mvp",
+    ],
+  },
+  {
+    id: "extra-pages",
+    label: "2 Additional Custom Pages / Views",
+    usd: 120,
+    bdt: 8000,
+    recurring: false,
+    applicablePackages: [
+      "launch-website",
+      "ecommerce-store",
+      "brand-website-bundle",
+      "webapp-mvp",
+    ],
+  },
+  {
+    id: "seo-schema",
+    label: "Technical SEO, OpenGraph & Schema Pack",
+    usd: 150,
+    bdt: 12000,
+    recurring: false,
+    applicablePackages: [
+      "launch-website",
+      "ecommerce-store",
+      "brand-website-bundle",
+      "webapp-mvp",
+    ],
+  },
+  {
+    id: "pitch-deck",
+    label: "Pitch Deck & Social Launch Kit (12 Slides)",
+    usd: 180,
+    bdt: 10000,
+    recurring: false,
+    applicablePackages: ["brand-identity", "brand-website-bundle"],
+  },
+  {
+    id: "brand-stationery",
+    label: "Print Collateral & Stationery Suite",
+    usd: 120,
+    bdt: 7500,
+    recurring: false,
+    applicablePackages: ["brand-identity"],
+  },
+  {
+    id: "care-plan",
+    label: "Post-30d Monthly Care Plan (/mo)",
+    usd: 100,
+    bdt: 3000,
+    recurring: true,
+    applicablePackages: [
+      "launch-website",
+      "ecommerce-store",
+      "brand-website-bundle",
+      "webapp-mvp",
+    ],
+  },
+];
+
 export const HERO_SERVICES = [
   { id: "brand-identity", label: "Brand Identity Systems" },
   { id: "ui-ux-design", label: "UI/UX & Product Design" },

@@ -13,6 +13,17 @@ export const SITE_URL = (
 export const PARENT_ORG_URL = "https://www.qorvayn.tech";
 export const BRAND_NAME = "Qorvaynology®";
 
+export const FOUNDER_URL = "https://ryanzannah.online";
+
+export const FOUNDER_SAME_AS = [
+  "https://ryanzannah.online",
+  "https://github.com/ryansstudio19",
+  "https://www.linkedin.com/in/ryanzannah24/",
+  "https://x.com/ryan_zannah",
+  "https://www.instagram.com/ryan.zannah/",
+  "https://www.youtube.com/@ryan_zannah24",
+];
+
 export const GSC_VERIFICATION_TOKEN =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
   "_1nW4wEcrGLfURhRakCT1V47hKVvfewMreZnfsA1XA0";
@@ -223,7 +234,7 @@ export function buildKnowledgeGraphJsonLd() {
         "@id": `${SITE_URL}/#person`,
         name: "Ryan Zannah",
         jobTitle: "Founder & CEO",
-        url: SITE_URL,
+        url: FOUNDER_URL,
         image: `${SITE_URL}/team/ryan-zannah.jpg`,
         worksFor: {
           "@type": "Organization",
@@ -231,7 +242,58 @@ export function buildKnowledgeGraphJsonLd() {
           name: "QORVAYN",
           url: PARENT_ORG_URL,
         },
-        sameAs,
+        sameAs: FOUNDER_SAME_AS,
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#portfolio`,
+        name: "Qorvaynology Shipped Products & Ventures",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            item: {
+              "@type": "SoftwareApplication",
+              name: "Orbyn",
+              url: "https://orbyn-drab.vercel.app",
+              applicationCategory: "SocialNetworkingApplication",
+              operatingSystem: "Web",
+              description:
+                "Private shared space for long-distance couples with 24h dual-timezone dial, live presence, voice notes, shared memories, AI date planner, and two-person photobooth.",
+              creator: {
+                "@id": `${SITE_URL}/#organization`,
+              },
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            item: {
+              "@type": "WebSite",
+              name: "SnowVayn",
+              url: "https://snowvayn.shop",
+              description:
+                "Dual-season apparel brand and adaptive storefront built by the QORVAYN product team.",
+              creator: {
+                "@id": `${SITE_URL}/#organization`,
+              },
+            },
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            item: {
+              "@type": "WebSite",
+              name: "QORVAYN",
+              url: PARENT_ORG_URL,
+              description:
+                "Parent technology company founded 10 March 2026 in Bangladesh, uniting RYNEKA, eSkypixx, GoalWear, Orbyn, SnowVayn, and Qorvaynology.",
+              creator: {
+                "@id": `${SITE_URL}/#organization`,
+              },
+            },
+          },
+        ],
       },
       {
         "@type": "WebSite",

@@ -160,10 +160,10 @@ export function ProjectArtwork({
               type="button"
               onClick={() => setViewMode("winter")}
               aria-pressed={viewMode === "winter"}
-              className={`px-2.5 py-1 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[34px] px-3 py-2 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === "winter"
                   ? "bg-[#2563EB] text-white font-semibold"
-                  : "text-white/70 hover:text-white"
+                  : "text-white/75 hover:text-white"
               }`}
             >
               Winter Dark
@@ -173,7 +173,7 @@ export function ProjectArtwork({
               onClick={() => setViewMode("light")}
               aria-pressed={viewMode === "light"}
               style={viewMode === "light" ? { color: "#040711" } : undefined}
-              className={`px-2.5 py-1 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`min-h-[40px] sm:min-h-[34px] px-3 py-2 font-mono-tech text-[10px] whitespace-nowrap transition-colors cursor-pointer ${
                 viewMode === "light"
                   ? "bg-[#F1F5F9] text-slate-950 font-semibold"
                   : "text-white/75 hover:text-white"
@@ -185,12 +185,14 @@ export function ProjectArtwork({
         </div>
       )}
 
-      {/* Main Media Frame */}
+      {/* Main Media Frame — 16:9 uncropped on mobile, zero intrusive video overlays */}
       <div
         className={`relative w-full ${
           inDrawer
-            ? "aspect-[16/10] sm:aspect-video"
-            : "h-[240px] sm:h-[420px] lg:h-[520px]"
+            ? "aspect-video"
+            : activeVideoSrc
+              ? "aspect-video sm:h-[420px] lg:h-[520px]"
+              : "min-h-[210px] sm:h-[340px] lg:h-[420px]"
         } rounded-[8px] overflow-hidden bg-[#040711] text-white select-none group border border-white/10`}
       >
         {activeVideoSrc ? (
@@ -203,7 +205,7 @@ export function ProjectArtwork({
             muted
             playsInline
             preload="metadata"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-contain sm:object-cover sm:object-top bg-[#040711]"
           />
         ) : projectId === "qorvaynology-continuum" ? (
           <div className="w-full h-full studio-dark-surface studio-grid-bg flex items-center justify-center p-6">
@@ -253,47 +255,28 @@ export function ProjectArtwork({
             </div>
           </div>
         )}
-
-        {/* Outside drawer only: 1 subtle top-left tag + clean bottom bar */}
-        {!inDrawer && (
-          <>
-            <div className="pointer-events-none absolute top-3 left-3 sm:top-5 sm:left-5 z-10">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#040711]/85 backdrop-blur-md border border-white/15 text-[10px] font-mono-tech text-white/90">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
-                <span>{config.pill}</span>
-              </span>
-            </div>
-
-            <div className="absolute bottom-0 left-0 right-0 z-10 px-4 py-3 sm:px-6 sm:py-3.5 bg-[#040711]/90 backdrop-blur-sm border-t border-white/10 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="font-display text-sm sm:text-xl font-semibold tracking-[-0.025em] text-white truncate">
-                  {config.title}
-                </div>
-                <div className="hidden sm:block text-xs text-white/70 truncate">
-                  {config.caption}
-                </div>
-              </div>
-              <div className="shrink-0 flex items-center gap-3">
-                {config.liveUrl && config.liveLabel && (
-                  <a
-                    href={config.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="hidden md:inline-flex items-center gap-1 font-mono-tech text-[10px] text-[#93C5FD] hover:text-white underline underline-offset-4"
-                  >
-                    <span>{config.liveLabel}</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                )}
-                <span className="font-mono-tech text-[10px] sm:text-[11px] text-white group-hover:text-[#60A5FA] transition-colors whitespace-nowrap">
-                  <span className="hidden sm:inline">View </span>case study →
-                </span>
-              </div>
-            </div>
-          </>
-        )}
       </div>
+
+      {/* Outside drawer only: clean caption + live URL bar BELOW the video frame (never obscuring video UI) */}
+      {!inDrawer && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-0.5">
+          <p className="text-xs text-white/70 truncate min-w-0">
+            {config.caption}
+          </p>
+          {config.liveUrl && config.liveLabel && (
+            <a
+              href={config.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 px-2.5 py-1 border border-white/15 bg-[#040711] hover:border-[#2563EB] font-mono-tech text-[10px] text-[#93C5FD] hover:text-white transition-colors shrink-0 whitespace-nowrap"
+            >
+              <span>{config.liveLabel}</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      )}
     </div>
   );
 }

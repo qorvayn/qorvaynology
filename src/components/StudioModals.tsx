@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, X } from "lucide-react";
 import { InsightArticle } from "@/data/studioData";
@@ -90,6 +91,114 @@ export function InsightModal({
                 <span className="font-medium text-[#0B1020]">{article.author}</span>
                 <span>{article.authorRole} · Qorvaynology</span>
               </div>
+
+              {article.id === "continuum-identity-system" && (
+                <div className="mt-7 border border-black/12 bg-white p-5 sm:p-6 space-y-5">
+                  <div className="font-mono-tech text-[10px] text-[#2563EB]">
+                    BRAND SPECIMEN · SCALE &amp; SURFACE POLARITY
+                  </div>
+
+                  {/* Polarity & Scale Cards: 16px Favicon vs 64px Display */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 bg-[#040711] text-white border border-black/15 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="font-mono-tech text-[9.5px] text-[#93C5FD]">
+                          DARK POLARITY · #040711
+                        </div>
+                        <div className="mt-3 flex items-end gap-5">
+                          <div className="flex flex-col items-center gap-1.5">
+                            <Image
+                              src="/brand/qorvaynology-mark-dark-bg.svg"
+                              alt="Qorvaynology Continuum monogram at 16px favicon scale on dark navy"
+                              width={16}
+                              height={16}
+                              className="w-4 h-4 object-contain"
+                            />
+                            <span className="font-mono-tech text-[9px] text-white/60">
+                              16px
+                            </span>
+                          </div>
+                          <div className="flex flex-col items-center gap-1.5">
+                            <Image
+                              src="/brand/qorvaynology-mark-dark-bg.svg"
+                              alt="Qorvaynology Continuum monogram at 64px display scale on dark navy"
+                              width={64}
+                              height={64}
+                              className="w-16 h-16 object-contain"
+                            />
+                            <span className="font-mono-tech text-[9px] text-white/60">
+                              64px
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-[#FFFFFF] text-[#0B1020] border border-black/15 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="font-mono-tech text-[9.5px] text-[#1E3A8A]">
+                          LIGHT POLARITY · #FFFFFF
+                        </div>
+                        <div className="mt-3 flex items-end gap-5">
+                          <div className="flex flex-col items-center gap-1.5">
+                            <Image
+                              src="/brand/qorvaynology-mark-light-bg.svg"
+                              alt="Qorvaynology Continuum monogram at 16px favicon scale on white"
+                              width={16}
+                              height={16}
+                              className="w-4 h-4 object-contain"
+                            />
+                            <span className="font-mono-tech text-[9px] text-black/55">
+                              16px
+                            </span>
+                          </div>
+                          <div className="flex flex-col items-center gap-1.5">
+                            <Image
+                              src="/brand/qorvaynology-mark-light-bg.svg"
+                              alt="Qorvaynology Continuum monogram at 64px display scale on white"
+                              width={64}
+                              height={64}
+                              className="w-16 h-16 object-contain"
+                            />
+                            <span className="font-mono-tech text-[9px] text-black/55">
+                              64px
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Live Colour Swatch Chips */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {[
+                      { name: "Deep Navy", hex: "#040711" },
+                      { name: "Studio Slate", hex: "#0B1020" },
+                      { name: "Crisp White", hex: "#FFFFFF" },
+                      { name: "Electric Accent", hex: "#2563EB" },
+                    ].map((sw) => (
+                      <div
+                        key={sw.hex}
+                        className="p-2.5 border border-black/12 bg-[#F8FAFF] flex items-center gap-2.5"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="w-6 h-6 rounded border border-black/15 shrink-0"
+                          style={{ backgroundColor: sw.hex }}
+                        />
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-semibold text-[#0B1020] truncate">
+                            {sw.name}
+                          </div>
+                          <div className="font-mono-tech text-[9.5px] text-black/55">
+                            {sw.hex}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-8 space-y-5 text-sm sm:text-base text-black/80 leading-relaxed">
                 {article.body.map((para, idx) => (

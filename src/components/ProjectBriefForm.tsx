@@ -535,21 +535,21 @@ export function ProjectBriefForm({
             </div>
           )}
 
-          {/* Submit Footer (sticky inside modals so always visible on 1440x900) */}
+          {/* Submit Footer (opaque sticky bar inside modals so inputs never bleed behind it) */}
           <div
             className={`${
               stickyFooter
-                ? "sticky bottom-0 -mx-5 sm:-mx-8 px-5 sm:px-8 py-3.5 bg-[#050B1C]/95 backdrop-blur-md border-t border-white/12 mt-4"
+                ? "sticky bottom-0 z-20 -mx-5 sm:-mx-8 px-5 sm:px-8 py-3.5 bg-[#050B1C] border-t border-white/15 mt-4 shadow-[0_-8px_24px_rgba(4,7,17,0.85)]"
                 : "pt-1"
-            } flex flex-wrap items-center justify-between gap-3`}
+            } flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
-            <span className="text-[11px] text-white/55">
+            <span className="text-[11px] text-white/60">
               3-tier proposal in 24h · Under $3k (৳3L): 50/50 · $3k+: 40/30/30
             </span>
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex items-center gap-2.5 bg-[#2563EB] hover:bg-white text-white hover:text-[#070B16] disabled:opacity-60 disabled:cursor-not-allowed px-6 py-2.5 font-mono-tech text-[10.5px] tracking-[0.14em] font-semibold transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2.5 bg-[#2563EB] hover:bg-white text-white hover:text-[#070B16] disabled:opacity-60 disabled:cursor-not-allowed px-6 py-2.5 font-mono-tech text-[10.5px] tracking-[0.14em] font-semibold transition-colors cursor-pointer shrink-0"
             >
               {status === "submitting" ? (
                 <>
