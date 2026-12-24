@@ -16,6 +16,12 @@ export function generateStaticParams() {
   return INSIGHTS_LIST.map((article) => ({ slug: article.id }));
 }
 
+const INSIGHT_SEO_TITLES: Record<string, string> = {
+  "inside-orbyn-realtime-stack": "Inside Orbyn's Next.js 15 & Supabase Stack",
+  "continuum-identity-system": "The Continuum Monogram & Identity System",
+  "qorvayn-way-of-building": "Why We Launched Qorvaynology Studio",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -29,13 +35,14 @@ export async function generateMetadata({
   const published = insightIsoDate(article);
   const ogImage =
     article.imageKind === "mark" ? "/og-image.png" : article.image;
-  const shortTitle =
-    article.title.length > 58
-      ? `${article.title.slice(0, 55).trimEnd()}...`
-      : article.title;
+  const seoTitle =
+    INSIGHT_SEO_TITLES[article.id] ||
+    (article.title.length > 42
+      ? article.title.slice(0, 42).trimEnd()
+      : article.title);
 
   return {
-    title: shortTitle,
+    title: seoTitle,
     description: article.excerpt,
     alternates: { canonical },
     openGraph: {
@@ -43,7 +50,7 @@ export async function generateMetadata({
       locale: "en_US",
       url: canonical,
       siteName: BRAND_NAME,
-      title: `${article.title} | ${BRAND_NAME}`,
+      title: `${seoTitle} | ${BRAND_NAME}`,
       description: article.excerpt,
       publishedTime: published,
       authors: [article.author],
@@ -58,7 +65,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${article.title} | ${BRAND_NAME}`,
+      title: `${seoTitle} | ${BRAND_NAME}`,
       description: article.excerpt,
       site: "@qorvaynology",
       creator: "@qorvaynology",

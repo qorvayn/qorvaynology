@@ -217,6 +217,7 @@ export function ProjectArtwork({
                   alt="Qorvaynology Continuum monogram"
                   width={80}
                   height={80}
+                  priority={inDrawer}
                   className="w-full h-full object-contain"
                 />
               </div>
