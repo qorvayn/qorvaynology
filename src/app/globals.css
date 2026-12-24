@@ -12,12 +12,17 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 84px;
   background-color: var(--bg-dark);
   color: #ffffff;
   font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.02em;
   overflow-x: clip;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 84px;
 }
 
 body {
